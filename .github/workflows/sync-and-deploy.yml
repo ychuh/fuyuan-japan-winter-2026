@@ -1,0 +1,65 @@
+name: Sync Google Maps List & Deploy PWA
+
+on:
+  push:
+    branches: ["main"]
+  schedule:
+    # Auto-sync the public Google Maps Saved List every 30 minutes
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-sync-deploy"
+  cancel-in-progress: false
+
+jobs:
+  sync-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Sync Google Maps Saved List
+        run: python scripts/sync_gmaps_list.py
+
+      - name: Commit updated Google Maps list if changed
+        run: |
+          if ! git diff --quiet data/gmaps-list.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/gmaps-list.json
+            git commit -m "chore: sync Google Maps saved list"
+            git push
+          else
+            echo "No changes in Google Maps saved list."
+          fi
+
+      - name: Prepare GitHub Pages artifact directory
+        run: |
+          mkdir -p _site
+          cp -r index.html manifest.webmanifest sw.js styles js data icons assets _site/
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

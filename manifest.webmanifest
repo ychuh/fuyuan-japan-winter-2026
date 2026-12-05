@@ -1,0 +1,39 @@
+{
+  "name": "富元旅遊｜2026 日本冬季行程",
+  "short_name": "富元旅遊",
+  "description": "富元旅行社（Since 1998）專屬客製行程手冊：2026/12/7–12/23 名古屋進、新千歲出，支援手機離線瀏覽與 Google Maps 即時同步。",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#163A59",
+  "background_color": "#faf8f4",
+  "categories": ["travel", "navigation"],
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

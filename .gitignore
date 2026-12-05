@@ -1,0 +1,14 @@
+# Legacy unpacked source archive
+Japan_Winter_Trip_2026/
+
+# Build / staging
+_site/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini

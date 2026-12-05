@@ -1,0 +1,722 @@
+{
+  "schemaVersion": 1,
+  "listMeta": {
+    "id": "ZUUgQ5KNEnp5emVGWnfCRw",
+    "title": "12/7–23 日本旅行｜名古屋・富士山・北海道",
+    "description": "名古屋取車，經白川鄉、高山、富士市，在河口湖還車，再往仙台、青森和北海道。大銀杏與富士川下行星巴克為備選。",
+    "author": "B H",
+    "count": 37,
+    "createdAt": "2026-12-04T17:37:44Z",
+    "updatedAt": "2026-12-05T05:42:25Z",
+    "url": "https://www.google.com/maps/placelists/list/ZUUgQ5KNEnp5emVGWnfCRw"
+  },
+  "items": [
+    {
+      "name": "Jura Noire",
+      "note": "",
+      "address": "1487 Yamanaka, Yamanakako, Minamitsuru District, Yamanashi 401-0501, Japan",
+      "lat": 35.4295938,
+      "lng": 138.8557009,
+      "cid": "15771144995597828823",
+      "ftid": "0x601965501c76ae19:0xdade5cd07bc9c2d7",
+      "mid": "/g/11y3qymssf",
+      "url": "https://www.google.com/maps?cid=15771144995597828823",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=35.4295938,138.8557009",
+      "createdAt": "2026-12-05T05:42:25Z",
+      "updatedAt": "2026-12-05T05:42:25Z",
+      "parsedDates": [],
+      "parsedCategory": "sight",
+      "isBackup": false
+    },
+    {
+      "name": "鹽釜水產市場",
+      "note": "🍴 海鮮市場｜12/13 早上備選｜挑鮪魚和其他海鮮，自組海鮮丼。",
+      "address": "",
+      "lat": 38.3273583,
+      "lng": 141.0438428,
+      "cid": "12168752546241493882",
+      "ftid": "0x5f898539d19af0c5:0xa8e017f7ce5abb7a",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=12168752546241493882",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=38.3273583,141.0438428",
+      "createdAt": "2026-12-05T01:12:38Z",
+      "updatedAt": "2026-12-05T01:13:01Z",
+      "parsedDates": [
+        "12/13"
+      ],
+      "parsedCategory": "food",
+      "isBackup": true
+    },
+    {
+      "name": "久保田一竹美術館",
+      "note": "📍 美術館｜12/10 備選｜看一竹辻花染和服。",
+      "address": "",
+      "lat": 35.527324,
+      "lng": 138.7598324,
+      "cid": "12093708946715140316",
+      "ftid": "0x60195e54ac1214a9:0xa7d57c3639eb60dc",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=12093708946715140316",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=35.527324,138.7598324",
+      "createdAt": "2026-12-04T17:39:34Z",
+      "updatedAt": "2026-12-05T01:12:22Z",
+      "parsedDates": [
+        "12/10"
+      ],
+      "parsedCategory": "sight",
+      "isBackup": true
+    },
+    {
+      "name": "Shirakawagō Seseragi Park Parking Lot.",
+      "note": "🚗 停車 · 📍 景點｜12/8｜停車後過吊橋步行進白川鄉合掌村。",
+      "address": "",
+      "lat": 36.2573324,
+      "lng": 136.9027126,
+      "cid": "3091395105495543099",
+      "ftid": "0x5ff871b0b1206e13:0x2ae6d77833716d3b",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=3091395105495543099",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=36.257332399999996,136.9027126",
+      "createdAt": "2026-12-04T17:39:36Z",
+      "updatedAt": "2026-12-05T01:12:21Z",
+      "parsedDates": [
+        "12/8"
+      ],
+      "parsedCategory": "sight",
+      "isBackup": false
+    },
+    {
+      "name": "高山陣屋",
+      "note": "📍 歷史景點｜12/8–9｜高山老街旁的江戶時代官署。",
+      "address": "",
+      "lat": 36.1396312,
+      "lng": 137.2576045,
+      "cid": "11021987317374357985",
+      "ftid": "0x6002bad95e446f8f:0x98f5f71172f591e1",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=11021987317374357985",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=36.1396312,137.25760449999999",
+      "createdAt": "2026-12-04T17:39:40Z",
+      "updatedAt": "2026-12-05T01:12:20Z",
+      "parsedDates": [
+        "12/8",
+        "12/9"
+      ],
+      "parsedCategory": "sight",
+      "isBackup": false
+    },
+    {
+      "name": "宮川朝市",
+      "note": "🍴 市集・點心｜12/9 清晨｜沿宮川散步、吃小點。",
+      "address": "",
+      "lat": 36.144704,
+      "lng": 137.2579466,
+      "cid": "5487124927485698262",
+      "ftid": "0x6002bad6cfb0ec13:0x4c262f0cacf9e0d6",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=5487124927485698262",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=36.144704,137.2579466",
+      "createdAt": "2026-12-04T17:39:42Z",
+      "updatedAt": "2026-12-05T01:12:20Z",
+      "parsedDates": [
+        "12/9"
+      ],
+      "parsedCategory": "food",
+      "isBackup": false
+    },
+    {
+      "name": "名古屋城",
+      "note": "📍 景點｜12/7｜名古屋城、本丸御殿。",
+      "address": "",
+      "lat": 35.1847501,
+      "lng": 136.8996883,
+      "cid": "13390302821165147767",
+      "ftid": "0x600376cbc7b0efb1:0xb9d3e9789275a677",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=13390302821165147767",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=35.184750099999995,136.89968829999998",
+      "createdAt": "2026-12-04T17:39:43Z",
+      "updatedAt": "2026-12-05T01:12:19Z",
+      "parsedDates": [
+        "12/7"
+      ],
+      "parsedCategory": "sight",
+      "isBackup": false
+    },
+    {
+      "name": "下吉田",
+      "note": "🚉 交通｜12/10｜下吉田站，步行到新倉山淺間公園。",
+      "address": "",
+      "lat": 35.4976962,
+      "lng": 138.8032647,
+      "cid": "10703689836548421775",
+      "ftid": "0x6019674bb5ff8995:0x948b25321d6d788f",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=10703689836548421775",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=35.4976962,138.8032647",
+      "createdAt": "2026-12-04T17:38:45Z",
+      "updatedAt": "2026-12-05T01:12:13Z",
+      "parsedDates": [
+        "12/10"
+      ],
+      "parsedCategory": "sight",
+      "isBackup": false
+    },
+    {
+      "name": "忍野八海",
+      "note": "📍 景點 · 🗻 富士山｜12/9 或 12/10｜湧泉池、茅草屋和富士山。",
+      "address": "",
+      "lat": 35.4600674,
+      "lng": 138.8324749,
+      "cid": "1601773399916388209",
+      "ftid": "0x601966859f99842b:0x163aa46bb0af9f71",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=1601773399916388209",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=35.4600674,138.8324749",
+      "createdAt": "2026-12-04T17:38:56Z",
+      "updatedAt": "2026-12-05T01:12:12Z",
+      "parsedDates": [
+        "12/9",
+        "12/10"
+      ],
+      "parsedCategory": "sight",
+      "isBackup": false
+    },
+    {
+      "name": "長池親水公園",
+      "note": "🪞 逆富士 · 🗻 富士山｜12/9｜山中湖北岸，風小看倒影。",
+      "address": "",
+      "lat": 35.4270454,
+      "lng": 138.8711827,
+      "cid": "8566570063039526471",
+      "ftid": "0x60196f8824bd142d:0x76e29215aef77647",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=8566570063039526471",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=35.4270454,138.8711827",
+      "createdAt": "2026-12-04T17:39:32Z",
+      "updatedAt": "2026-12-05T01:12:12Z",
+      "parsedDates": [
+        "12/9"
+      ],
+      "parsedCategory": "sight",
+      "isBackup": false
+    },
+    {
+      "name": "新倉山淺間公園",
+      "note": "🗻 富士山 · 📍 網紅景點｜12/10｜忠靈塔同框，階梯留意結冰。",
+      "address": "",
+      "lat": 35.5013898,
+      "lng": 138.80163,
+      "cid": "10371357274634952829",
+      "ftid": "0x6019674d1d58a8bb:0x8fee767dd147a07d",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=10371357274634952829",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=35.5013898,138.80163",
+      "createdAt": "2026-12-04T17:39:00Z",
+      "updatedAt": "2026-12-05T01:12:11Z",
+      "parsedDates": [
+        "12/10"
+      ],
+      "parsedCategory": "sight",
+      "isBackup": false
+    },
+    {
+      "name": "Starbucks Coffee - Fujikawa Service Area (Outbound)",
+      "note": "☕ 咖啡 · 🗻 富士山｜12/9 備選｜富士川服務區下行店，不為它折返。",
+      "address": "",
+      "lat": 35.1591169,
+      "lng": 138.6201759,
+      "cid": "4103901371086573040",
+      "ftid": "0x601bd34b1cb0baa7:0x38f3fc8db8da8df0",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=4103901371086573040",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=35.1591169,138.6201759",
+      "createdAt": "2026-12-04T17:38:31Z",
+      "updatedAt": "2026-12-05T01:12:10Z",
+      "parsedDates": [
+        "12/9"
+      ],
+      "parsedCategory": "food",
+      "isBackup": true
+    },
+    {
+      "name": "星巴克 富士吉田店",
+      "note": "☕ 咖啡 · 🗻 富士山｜12/10｜富士吉田店，天晴再拍山景。",
+      "address": "",
+      "lat": 35.4752222,
+      "lng": 138.807751,
+      "cid": "4603094229908257735",
+      "ftid": "0x601966d73cfaa587:0x3fe179d05954fbc7",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=4603094229908257735",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=35.4752222,138.807751",
+      "createdAt": "2026-12-04T17:38:53Z",
+      "updatedAt": "2026-12-05T01:12:09Z",
+      "parsedDates": [
+        "12/10"
+      ],
+      "parsedCategory": "food",
+      "isBackup": false
+    },
+    {
+      "name": "小樽運河",
+      "note": "📍 景點 · 🌃 夜景｜12/20｜傍晚拍運河和倉庫倒影。",
+      "address": "",
+      "lat": 43.199041,
+      "lng": 141.0021176,
+      "cid": "355229862189438753",
+      "ftid": "0x5f0ae16457554cd1:0x4ee07ad75699721",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=355229862189438753",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=43.199041,141.0021176",
+      "createdAt": "2026-12-04T17:56:20Z",
+      "updatedAt": "2026-12-05T01:12:02Z",
+      "parsedDates": [
+        "12/20"
+      ],
+      "parsedCategory": "sight",
+      "isBackup": false
+    },
+    {
+      "name": "A-FACTORY",
+      "note": "☕ 咖啡・點心｜12/13｜青森港邊，蘋果派與蘋果酒。",
+      "address": "",
+      "lat": 40.8299965,
+      "lng": 140.7349272,
+      "cid": "1416389673482272746",
+      "ftid": "0x5f9b9f1ff5b7c041:0x13a806e757713fea",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=1416389673482272746",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=40.8299965,140.7349272",
+      "createdAt": "2026-12-04T17:56:19Z",
+      "updatedAt": "2026-12-05T01:12:01Z",
+      "parsedDates": [
+        "12/13"
+      ],
+      "parsedCategory": "food",
+      "isBackup": false
+    },
+    {
+      "name": "仙台朝市",
+      "note": "🍴 海鮮市場｜12/12 早餐｜海鮮丼；12/13 週日休。",
+      "address": "",
+      "lat": 38.258796,
+      "lng": 140.8786683,
+      "cid": "2267070710911775829",
+      "ftid": "0x5f8a2817ec8affbd:0x1f7640ccd496b455",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=2267070710911775829",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=38.258796,140.8786683",
+      "createdAt": "2026-12-04T17:56:19Z",
+      "updatedAt": "2026-12-05T01:11:42Z",
+      "parsedDates": [
+        "12/12",
+        "12/13"
+      ],
+      "parsedCategory": "food",
+      "isBackup": false
+    },
+    {
+      "name": "富士大石花園平台",
+      "note": "☕ 咖啡・點心｜12/10｜Hana Terrace，逛大石公園後順路。",
+      "address": "",
+      "lat": 35.5230487,
+      "lng": 138.744738,
+      "cid": "7076288816147999632",
+      "ftid": "0x60195fa6d429a93d:0x6234072fbe922b90",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=7076288816147999632",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=35.5230487,138.74473799999998",
+      "createdAt": "2026-12-04T17:56:33Z",
+      "updatedAt": "2026-12-05T01:11:42Z",
+      "parsedDates": [
+        "12/10"
+      ],
+      "parsedCategory": "food",
+      "isBackup": false
+    },
+    {
+      "name": "大石公園",
+      "note": "🗻 富士山 · 📍 景點｜12/10｜河口湖北岸，拍湖面與富士山。",
+      "address": "",
+      "lat": 35.522904,
+      "lng": 138.7457522,
+      "cid": "11686369390762469636",
+      "ftid": "0x60195fa68c0b2b95:0xa22e530b3a652904",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=11686369390762469636",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=35.522904,138.7457522",
+      "createdAt": "2026-12-04T17:56:02Z",
+      "updatedAt": "2026-12-05T01:11:41Z",
+      "parsedDates": [
+        "12/10"
+      ],
+      "parsedCategory": "sight",
+      "isBackup": false
+    },
+    {
+      "name": "銀山溫泉服務處",
+      "note": "♨️ 溫泉 · 📍 景點｜12/12 備選｜銀山溫泉街，先確認一日遊與交通。",
+      "address": "",
+      "lat": 38.5705034,
+      "lng": 140.5301467,
+      "cid": "11801406659881473060",
+      "ftid": "0x5f895ddad853aaab:0xa3c704d4a42a1424",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=11801406659881473060",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=38.5705034,140.5301467",
+      "createdAt": "2026-12-04T17:56:33Z",
+      "updatedAt": "2026-12-05T01:11:41Z",
+      "parsedDates": [
+        "12/12"
+      ],
+      "parsedCategory": "sight",
+      "isBackup": true
+    },
+    {
+      "name": "牛たん料理 閣 ブランドーム本店",
+      "note": "🍴 餐廳｜12/11 仙台晚餐｜炭火牛舌、番茄沙拉。",
+      "address": "",
+      "lat": 38.261364,
+      "lng": 140.8720751,
+      "cid": "16837222147962109236",
+      "ftid": "0x5f8a283c83251f6b:0xe9a9d4560d9efd34",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=16837222147962109236",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=38.261364,140.8720751",
+      "createdAt": "2026-12-04T17:56:17Z",
+      "updatedAt": "2026-12-05T01:11:41Z",
+      "parsedDates": [
+        "12/11"
+      ],
+      "parsedCategory": "food",
+      "isBackup": false
+    },
+    {
+      "name": "Maruaki Old Town Branch",
+      "note": "🍴 餐廳｜12/8 高山晚餐｜飛驒牛燒肉；想吃壽喜燒先確認。",
+      "address": "",
+      "lat": 36.1424134,
+      "lng": 137.2600035,
+      "cid": "1152567069633017359",
+      "ftid": "0x6002bb007b3fdd61:0xffebda4ad49f60f",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=1152567069633017359",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=36.142413399999995,137.26000349999998",
+      "createdAt": "2026-12-04T17:55:57Z",
+      "updatedAt": "2026-12-05T01:11:36Z",
+      "parsedDates": [
+        "12/8"
+      ],
+      "parsedCategory": "food",
+      "isBackup": false
+    },
+    {
+      "name": "新千歲機場",
+      "note": "🚉 交通｜12/23｜飛回台灣。",
+      "address": "",
+      "lat": 42.7791317,
+      "lng": 141.6866364,
+      "cid": "1925957880204657142",
+      "ftid": "0x5f7520459d5c1add:0x1aba607ce5f681f6",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=1925957880204657142",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=42.7791317,141.6866364",
+      "createdAt": "2026-12-04T17:39:51Z",
+      "updatedAt": "2026-12-04T17:57:33Z",
+      "parsedDates": [
+        "12/23"
+      ],
+      "parsedCategory": "sight",
+      "isBackup": false
+    },
+    {
+      "name": "大和的大銀杏",
+      "note": "🌳 銀杏 · 📍 拍照｜12/9 備選｜豐川，看葉況才下交流道。",
+      "address": "",
+      "lat": 34.8492224,
+      "lng": 137.4292643,
+      "cid": "17273568401336413596",
+      "ftid": "0x6004cc97d44c13bb:0xefb80af11511ad9c",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=17273568401336413596",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=34.849222399999995,137.4292643",
+      "createdAt": "2026-12-04T17:50:43Z",
+      "updatedAt": "2026-12-04T17:57:33Z",
+      "parsedDates": [
+        "12/9"
+      ],
+      "parsedCategory": "sight",
+      "isBackup": true
+    },
+    {
+      "name": "宮城藏王狐狸村",
+      "note": "📍 動物景點｜12/12 首選｜仙台搭車到白石藏王，再轉巴士／計程車。",
+      "address": "",
+      "lat": 38.0408296,
+      "lng": 140.5303615,
+      "cid": "6471726852185138137",
+      "ftid": "0x5f8a4412d9ebd89d:0x59d031488bda23d9",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=6471726852185138137",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=38.040829599999995,140.5303615",
+      "createdAt": "2026-12-04T17:56:00Z",
+      "updatedAt": "2026-12-04T17:57:30Z",
+      "parsedDates": [
+        "12/12"
+      ],
+      "parsedCategory": "sight",
+      "isBackup": false
+    },
+    {
+      "name": "Maruya Honten - JR Nagoya Station",
+      "note": "🍴 餐廳｜12/7 名古屋必吃｜鰻魚三吃，名古屋站內。",
+      "address": "",
+      "lat": 35.1690306,
+      "lng": 136.8818247,
+      "cid": "2801435609551831338",
+      "ftid": "0x600376e79145cc0d:0x26e0b2d82077812a",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=2801435609551831338",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=35.1690306,136.88182469999998",
+      "createdAt": "2026-12-04T17:56:17Z",
+      "updatedAt": "2026-12-04T17:57:29Z",
+      "parsedDates": [
+        "12/7"
+      ],
+      "parsedCategory": "food",
+      "isBackup": false
+    },
+    {
+      "name": "金森紅磚倉庫",
+      "note": "📍 景點 · 🌃 夜景｜12/14–15｜函館港灣紅磚倉庫、聖誕燈景。",
+      "address": "",
+      "lat": 41.7664927,
+      "lng": 140.7163777,
+      "cid": "1042983134241268216",
+      "ftid": "0x5f9ef3a8785f50a3:0xe796ba2772ca1f8",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=1042983134241268216",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=41.7664927,140.71637769999998",
+      "createdAt": "2026-12-04T17:56:33Z",
+      "updatedAt": "2026-12-04T17:57:27Z",
+      "parsedDates": [
+        "12/14",
+        "12/15"
+      ],
+      "parsedCategory": "sight",
+      "isBackup": false
+    },
+    {
+      "name": "ほうとう (餺飥) 不動 河口湖北本店",
+      "note": "🍴 餐廳｜12/9 晚餐備選｜鍋煮餺飥；平日 16:00 後先確認是否提早收。",
+      "address": "",
+      "lat": 35.5226775,
+      "lng": 138.7738021,
+      "cid": "14826163660245978329",
+      "ftid": "0x60195e46cea28b6f:0xcdc11d4beec44cd9",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=14826163660245978329",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=35.5226775,138.77380209999998",
+      "createdAt": "2026-12-04T17:56:39Z",
+      "updatedAt": "2026-12-04T17:57:25Z",
+      "parsedDates": [
+        "12/9"
+      ],
+      "parsedCategory": "food",
+      "isBackup": true
+    },
+    {
+      "name": "函館朝市",
+      "note": "🍴 海鮮市場｜12/15 早餐｜海鮮丼、烤海鮮。",
+      "address": "",
+      "lat": 41.7722821,
+      "lng": 140.7252603,
+      "cid": "17926985682041659219",
+      "ftid": "0x5f9ef30017357679:0xf8c9727f1f9b5f53",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=17926985682041659219",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=41.7722821,140.7252603",
+      "createdAt": "2026-12-04T17:56:43Z",
+      "updatedAt": "2026-12-04T17:57:25Z",
+      "parsedDates": [
+        "12/15"
+      ],
+      "parsedCategory": "food",
+      "isBackup": false
+    },
+    {
+      "name": "白金青池",
+      "note": "📍 景點 · 🌃 夜景｜12/19 暫排｜美瑛冬季點燈，先確認往返巴士。",
+      "address": "",
+      "lat": 43.4934738,
+      "lng": 142.6142144,
+      "cid": "345959270472972190",
+      "ftid": "0x5f0ccc62de222a6f:0x4cd181f9f4b779e",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=345959270472972190",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=43.4934738,142.61421439999998",
+      "createdAt": "2026-12-04T17:56:43Z",
+      "updatedAt": "2026-12-04T17:57:24Z",
+      "parsedDates": [
+        "12/19"
+      ],
+      "parsedCategory": "sight",
+      "isBackup": false
+    },
+    {
+      "name": "吉田のうどんくらよし",
+      "note": "🍴 餐廳｜12/10 午餐｜肉天吉田烏龍麵，11:00–14:00。",
+      "address": "",
+      "lat": 35.4924522,
+      "lng": 138.7377065,
+      "cid": "11229995466214359803",
+      "ftid": "0x60195fe70dfdff0d:0x9bd8f560a0f442fb",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=11229995466214359803",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=35.492452199999995,138.7377065",
+      "createdAt": "2026-12-04T17:56:52Z",
+      "updatedAt": "2026-12-04T17:57:24Z",
+      "parsedDates": [
+        "12/10"
+      ],
+      "parsedCategory": "food",
+      "isBackup": false
+    },
+    {
+      "name": "Fujiyoshida Shiei Honmachidori Parking Lot",
+      "note": "🚗 停車 · 📍 網紅景點｜12/10｜本町通市營停車場，停好再步行拍照。",
+      "address": "",
+      "lat": 35.4923145,
+      "lng": 138.80383,
+      "cid": "15838913255081028053",
+      "ftid": "0x601967343b160537:0xdbcf1faff554a9d5",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=15838913255081028053",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=35.4923145,138.80383",
+      "createdAt": "2026-12-04T17:56:52Z",
+      "updatedAt": "2026-12-04T17:57:23Z",
+      "parsedDates": [
+        "12/10"
+      ],
+      "parsedCategory": "sight",
+      "isBackup": false
+    },
+    {
+      "name": "Toyako Onsen",
+      "note": "♨️ 溫泉｜12/16｜洞爺湖住一晚，住宿未定。",
+      "address": "",
+      "lat": 42.5642705,
+      "lng": 140.8175504,
+      "cid": "5814275204008241606",
+      "ftid": "0x5f9fe2be0a1eb1c5:0x50b0747e2145e9c6",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=5814275204008241606",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=42.5642705,140.8175504",
+      "createdAt": "2026-12-04T17:56:56Z",
+      "updatedAt": "2026-12-04T17:57:23Z",
+      "parsedDates": [
+        "12/16"
+      ],
+      "parsedCategory": "stay",
+      "isBackup": false
+    },
+    {
+      "name": "富士山夢之大橋",
+      "note": "🗻 富士山 · 📍 網紅景點｜12/9｜富士市大橋，依現場指引停車和拍照。",
+      "address": "",
+      "lat": 35.1514403,
+      "lng": 138.6760618,
+      "cid": "2581878181426727470",
+      "ftid": "0x601a2b0011e7937d:0x23d4ac86d1458a2e",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=2581878181426727470",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=35.1514403,138.67606179999999",
+      "createdAt": "2026-12-04T17:39:05Z",
+      "updatedAt": "2026-12-04T17:55:30Z",
+      "parsedDates": [
+        "12/9"
+      ],
+      "parsedCategory": "sight",
+      "isBackup": false
+    },
+    {
+      "name": "Ubuyagasaki",
+      "note": "🪞 逆富士 · 🗻 富士山｜12/10 或 12/11 清晨｜產屋ヶ崎，風小湖面平時拍倒影。",
+      "address": "",
+      "lat": 35.5126604,
+      "lng": 138.7659103,
+      "cid": "11576718727659318968",
+      "ftid": "0x60195e2340fe2951:0xa0a8c458c2beeeb8",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=11576718727659318968",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=35.5126604,138.7659103",
+      "createdAt": "2026-12-04T17:38:55Z",
+      "updatedAt": "2026-12-04T17:55:30Z",
+      "parsedDates": [
+        "12/10",
+        "12/11"
+      ],
+      "parsedCategory": "sight",
+      "isBackup": false
+    },
+    {
+      "name": "Kosaku Kawaguchiko Hoto Noodles",
+      "note": "🍴 餐廳｜12/10 備選｜甲州南瓜餺飥。12/9 15:00 提早關門。",
+      "address": "",
+      "lat": 35.4957481,
+      "lng": 138.7568631,
+      "cid": "16551940223285880941",
+      "ftid": "0x60195fd50839c517:0xe5b44defe874686d",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=16551940223285880941",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=35.4957481,138.7568631",
+      "createdAt": "2026-12-04T17:39:47Z",
+      "updatedAt": "2026-12-04T17:55:29Z",
+      "parsedDates": [
+        "12/10",
+        "12/9"
+      ],
+      "parsedCategory": "food",
+      "isBackup": true
+    },
+    {
+      "name": "山麓園",
+      "note": "🍴 餐廳｜12/10 晚餐首選｜古民家圍爐烤串，信玄套餐含餺飥。17:30 最後點餐。",
+      "address": "",
+      "lat": 35.4934587,
+      "lng": 138.7677082,
+      "cid": "5989037126957775607",
+      "ftid": "0x601960849091c7db:0x531d558922f1baf7",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=5989037126957775607",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=35.4934587,138.7677082",
+      "createdAt": "2026-12-04T17:39:45Z",
+      "updatedAt": "2026-12-04T17:55:29Z",
+      "parsedDates": [
+        "12/10"
+      ],
+      "parsedCategory": "food",
+      "isBackup": false
+    },
+    {
+      "name": "羅森便利商店 河口湖車站前店",
+      "note": "📍 網紅景點 · 🗻 富士山｜12/10｜河口湖站前 LAWSON。請留在人行道並遵守現場指引。",
+      "address": "",
+      "lat": 35.4986175,
+      "lng": 138.7671672,
+      "cid": "6997495198343809878",
+      "ftid": "0x60195e28296a89bf:0x611c18cefec8cb56",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=6997495198343809878",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=35.4986175,138.7671672",
+      "createdAt": "2026-12-04T17:38:17Z",
+      "updatedAt": "2026-12-04T17:55:14Z",
+      "parsedDates": [
+        "12/10"
+      ],
+      "parsedCategory": "sight",
+      "isBackup": false
+    }
+  ]
+}

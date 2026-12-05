@@ -1,0 +1,867 @@
+/* ==========================================================================
+   富元旅遊 (Fuyuan Travel · Since 1998) — Interactive Map View Styles
+   Theme: Deep Azure (#163A59) / Heritage Sky (#49A6DE) / Champagne Gold (#C5A059) / Ivory (#FAF8F4)
+   Mobile-first, thumb-friendly, Leaflet 1.9.4 + Offline SVG Fallback
+   ========================================================================== */
+
+.map-shell {
+  --map-primary: #163A59;
+  --map-primary-deep: #0E283F;
+  --map-sky: #49A6DE;
+  --map-sky-deep: #1D6FA5;
+  --map-ivory: #FAF8F4;
+  --map-paper: #FFFFFF;
+  --map-gold: #C5A059;
+  --map-gold-deep: #9E7B3A;
+  --map-ink: #1A2430;
+  --map-muted: #5C6B7A;
+  --map-border: rgba(22, 58, 89, 0.14);
+  --map-sight: #2B6E6B;
+  --map-food: #C4632B;
+  --map-stay: #163A59;
+  --map-gmaps: #1A73E8;
+  --map-shadow-sm: 0 2px 8px rgba(22, 58, 89, 0.12);
+  --map-shadow-md: 0 6px 20px rgba(22, 58, 89, 0.18);
+  --map-shadow-lg: 0 -8px 28px rgba(22, 58, 89, 0.22);
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  overflow: hidden;
+  background: #ECE8DF;
+  font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--map-ink);
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Map canvas (Leaflet or SVG fallback) */
+.map-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background: #E8E4DC;
+}
+
+/* Subtle editorial tone on OpenStreetMap tiles to harmonize with Fuyuan azure/ivory palette */
+.map-shell .leaflet-tile-pane {
+  filter: saturate(0.84) contrast(1.02) brightness(1.02);
+}
+
+.map-shell .leaflet-control-attribution {
+  background: rgba(250, 248, 244, 0.82) !important;
+  color: var(--map-muted) !important;
+  font-size: 10px !important;
+  padding: 2px 6px !important;
+  border-top-left-radius: 6px;
+  backdrop-filter: blur(4px);
+}
+
+.map-shell .leaflet-control-attribution a {
+  color: var(--map-primary) !important;
+}
+
+/* ==========================================================================
+   Top Floating Filter Bar
+   ========================================================================== */
+.map-top-bar {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  z-index: 420;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.map-filter-scroll {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 2px 2px 4px;
+  pointer-events: auto;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.map-filter-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.map-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--map-border);
+  background: rgba(250, 248, 244, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--map-ink);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: var(--map-shadow-sm);
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+
+.map-chip:active {
+  transform: scale(0.96);
+}
+
+.map-chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.map-chip-dot--sight { background: var(--map-sight); }
+.map-chip-dot--food { background: var(--map-food); }
+.map-chip-dot--stay { background: var(--map-stay); }
+.map-chip-dot--gmaps { background: var(--map-gmaps); }
+
+.map-chip.is-active {
+  background: var(--map-primary);
+  border-color: var(--map-primary);
+  color: var(--map-ivory);
+}
+
+.map-chip.is-active .map-chip-dot {
+  box-shadow: 0 0 0 2px rgba(250, 248, 244, 0.65);
+}
+
+.map-chip--gmaps.is-active {
+  background: var(--map-gmaps);
+  border-color: var(--map-gmaps);
+  color: #ffffff;
+}
+
+.map-chip--route {
+  pointer-events: auto;
+  flex-shrink: 0;
+  padding: 0 11px;
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.map-chip--route svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.map-chip--route.is-active {
+  background: var(--map-primary-deep);
+  border-color: var(--map-gold);
+  color: var(--map-gold);
+}
+
+/* ==========================================================================
+   Status / Info Pill (Bottom-Left) & Offline Badge
+   ========================================================================== */
+.map-status-pill {
+  position: absolute;
+  left: 12px;
+  bottom: 24px;
+  z-index: 410;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(250, 248, 244, 0.94);
+  border: 1px solid var(--map-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: var(--map-shadow-sm);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--map-ink);
+  pointer-events: auto;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.map-shell.has-sheet-open .map-status-pill {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+}
+
+.map-status-pill__sep {
+  color: var(--map-gold-deep);
+}
+
+.map-status-pill__reset {
+  margin-left: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: none;
+  background: var(--map-primary);
+  color: var(--map-ivory);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.map-offline-badge {
+  position: absolute;
+  top: 54px;
+  left: 12px;
+  z-index: 410;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(22, 58, 89, 0.92);
+  color: var(--map-ivory);
+  font-size: 11px;
+  font-weight: 500;
+  box-shadow: var(--map-shadow-sm);
+  pointer-events: none;
+}
+
+/* Toast notification (e.g. GPS status) */
+.map-toast {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  z-index: 460;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(26, 36, 48, 0.92);
+  color: var(--map-ivory);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  max-width: calc(100% - 32px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: var(--map-shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.map-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   Bottom-Right Floating Action Buttons (Thumb-Friendly)
+   ========================================================================== */
+.map-fab-stack {
+  position: absolute;
+  right: 12px;
+  bottom: 24px;
+  z-index: 420;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.map-shell.has-sheet-open .map-fab-stack {
+  opacity: 0.15;
+  pointer-events: none;
+  transform: translateY(10px);
+}
+
+.map-fab {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--map-border);
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--map-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--map-shadow-md);
+  text-decoration: none;
+  transition: transform 0.14s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.map-fab svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.map-fab:hover {
+  background: var(--map-ivory);
+}
+
+.map-fab:active {
+  transform: scale(0.93);
+}
+
+.map-fab.is-loading {
+  color: var(--map-gmaps);
+  animation: map-fab-pulse 1.1s ease-in-out infinite;
+}
+
+.map-fab--gmaps {
+  width: auto;
+  height: 44px;
+  padding: 0 14px 0 12px;
+  border-radius: 999px;
+  gap: 6px;
+  background: var(--map-primary);
+  border-color: rgba(197, 160, 89, 0.52);
+  color: var(--map-ivory);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.map-fab--gmaps:hover {
+  background: var(--map-primary-deep);
+  color: var(--map-ivory);
+}
+
+@keyframes map-fab-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(26, 115, 232, 0.35), var(--map-shadow-md); }
+  50% { box-shadow: 0 0 0 8px rgba(26, 115, 232, 0), var(--map-shadow-md); }
+}
+
+/* ==========================================================================
+   Custom Leaflet Pin Markers
+   ========================================================================== */
+.map-pin-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+.map-pin {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  border: 2.5px solid #FAF8F4;
+  box-shadow: 0 3px 10px rgba(22, 58, 89, 0.28);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.map-pin svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.map-pin--stay { background: var(--map-stay); }
+.map-pin--sight { background: var(--map-sight); }
+.map-pin--food { background: var(--map-food); }
+
+.map-pin--gmaps-new {
+  background: var(--map-gmaps);
+  border-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(73, 166, 222, 0.32), 0 4px 12px rgba(26, 115, 232, 0.36);
+}
+
+.map-pin--gmaps-new::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(73, 166, 222, 0.62);
+  animation: map-gmaps-ring 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes map-gmaps-ring {
+  0% { transform: scale(0.85); opacity: 0.85; }
+  100% { transform: scale(1.32); opacity: 0; }
+}
+
+/* Tiny synced indicator dot for curated places also in Google Maps list */
+.map-pin__sync-dot {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--map-sky);
+  border: 2px solid #FAF8F4;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+/* Selected / active marker with champagne gold halo */
+.map-pin.is-selected {
+  transform: scale(1.26);
+  border-color: #ffffff;
+  box-shadow: 0 0 0 5px rgba(197, 160, 89, 0.82), 0 8px 18px rgba(22, 58, 89, 0.34);
+  z-index: 10;
+}
+
+/* Route directional chevron marker */
+.map-route-arrow-icon {
+  background: transparent !important;
+  border: none !important;
+  pointer-events: none !important;
+}
+
+.map-route-arrow {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--map-sky-deep);
+  filter: drop-shadow(0 1px 2px rgba(250, 248, 244, 0.96));
+}
+
+/* User GPS blue dot */
+.map-user-loc-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+.map-user-loc {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #1a73e8;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(26, 115, 232, 0.5);
+}
+
+.map-user-loc::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: rgba(26, 115, 232, 0.22);
+  animation: map-gmaps-ring 2s ease-out infinite;
+}
+
+/* Leaflet tooltip polish */
+.map-shell .leaflet-tooltip.map-pin-tooltip {
+  background: rgba(22, 58, 89, 0.94);
+  color: var(--map-ivory);
+  border: 1px solid rgba(197, 160, 89, 0.5);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: var(--map-shadow-sm);
+}
+
+.map-shell .leaflet-tooltip.map-pin-tooltip::before {
+  border-top-color: rgba(22, 58, 89, 0.94);
+}
+
+/* ==========================================================================
+   Offline Interactive SVG Fallback Map
+   ========================================================================== */
+.map-svg-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 30% 20%, #F4F7FA 0%, #E1E8EE 100%);
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.map-svg-fallback svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.map-svg-land {
+  fill: #FAF8F4;
+  stroke: #C3D2DF;
+  stroke-width: 1.5;
+}
+
+.map-svg-grid {
+  stroke: rgba(22, 58, 89, 0.06);
+  stroke-width: 1;
+}
+
+.map-svg-region-label {
+  fill: rgba(22, 58, 89, 0.34);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  pointer-events: none;
+}
+
+.map-svg-pin-group {
+  cursor: pointer;
+  transition: transform 0.16s ease;
+}
+
+/* ==========================================================================
+   Bottom-Sheet Place Detail Drawer
+   ========================================================================== */
+.map-sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 480;
+  background: rgba(31, 26, 28, 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.map-sheet-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.map-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 500;
+  max-height: 62%;
+  display: flex;
+  flex-direction: column;
+  background: var(--map-paper);
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  border-top: 1px solid var(--map-border);
+  box-shadow: var(--map-shadow-lg);
+  transform: translateY(105%);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: auto;
+  overflow: hidden;
+}
+
+.map-sheet.is-open {
+  transform: translateY(0);
+}
+
+@media (min-width: 720px) {
+  .map-sheet {
+    left: 16px;
+    right: auto;
+    bottom: 16px;
+    width: 400px;
+    max-width: calc(100% - 32px);
+    max-height: calc(100% - 88px);
+    border-radius: 18px;
+    border: 1px solid var(--map-border);
+  }
+}
+
+.map-sheet__handle-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px 4px;
+  cursor: grab;
+  touch-action: none;
+  position: relative;
+}
+
+.map-sheet__handle {
+  width: 38px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(22, 58, 89, 0.22);
+}
+
+.map-sheet__close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--map-border);
+  background: var(--map-ivory);
+  color: var(--map-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.map-sheet__close:hover {
+  background: var(--map-primary);
+  color: var(--map-ivory);
+}
+
+.map-sheet__close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.map-sheet__body {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 6px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.map-sheet__head {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding-right: 26px;
+}
+
+.map-sheet__thumb {
+  width: 76px;
+  height: 76px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--map-ivory);
+  border: 1px solid var(--map-border);
+}
+
+.map-sheet__meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.map-sheet__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.map-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.map-badge--stay {
+  background: rgba(22, 58, 89, 0.12);
+  color: var(--map-stay);
+}
+
+.map-badge--sight {
+  background: rgba(43, 110, 107, 0.12);
+  color: var(--map-sight);
+}
+
+.map-badge--food {
+  background: rgba(196, 99, 43, 0.14);
+  color: var(--map-food);
+}
+
+.map-badge--gmaps-sync {
+  background: rgba(73, 166, 222, 0.16);
+  color: var(--map-sky-deep);
+}
+
+.map-badge--gmaps-new {
+  background: #1A73E8;
+  color: #ffffff;
+}
+
+.map-badge--backup {
+  background: rgba(197, 160, 89, 0.24);
+  color: #7A5C22;
+}
+
+.map-sheet__title {
+  margin: 0;
+  font-family: "Noto Serif TC", "Noto Sans TC", serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--map-ink);
+  word-break: break-word;
+}
+
+.map-sheet__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--map-muted);
+}
+
+.map-sheet__tag {
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--map-ivory);
+  border: 1px solid var(--map-border);
+  color: var(--map-primary);
+  font-weight: 500;
+}
+
+.map-sheet__summary {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #2B3744;
+}
+
+.map-sheet__tips {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--map-muted);
+  padding-left: 10px;
+  border-left: 2px solid var(--map-gold);
+}
+
+/* Highlighted live Google Maps note */
+.map-sheet__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(197, 160, 89, 0.18), rgba(250, 248, 244, 0.96));
+  border: 1px solid rgba(197, 160, 89, 0.48);
+}
+
+.map-sheet__note-icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  color: var(--map-primary);
+}
+
+.map-sheet__note-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.map-sheet__note-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--map-primary);
+  margin-bottom: 2px;
+}
+
+.map-sheet__note-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--map-ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.map-sheet__address {
+  margin: 0;
+  font-size: 12px;
+  color: var(--map-muted);
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.map-sheet__address svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Action buttons */
+.map-sheet__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.map-btn {
+  flex: 1 1 130px;
+  min-height: 42px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.map-btn:active {
+  transform: scale(0.97);
+}
+
+.map-btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.map-btn--primary {
+  background: var(--map-primary);
+  color: var(--map-ivory);
+}
+
+.map-btn--primary:hover {
+  background: var(--map-primary-deep);
+}
+
+.map-btn--secondary {
+  background: var(--map-ivory);
+  color: var(--map-primary);
+  border-color: rgba(22, 58, 89, 0.24);
+}
+
+.map-btn--secondary:hover {
+  background: #EAEFF4;
+}
+
+.map-btn--day {
+  flex: 1 1 100%;
+  background: transparent;
+  color: var(--map-ink);
+  border-color: var(--map-border);
+}
+
+.map-btn--day:hover {
+  background: var(--map-ivory);
+}

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="富元旅遊 Since 1998">
+  <defs>
+    <linearGradient id="fyBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#163A59"/>
+      <stop offset="55%" stop-color="#1E527D"/>
+      <stop offset="100%" stop-color="#2B7BB9"/>
+    </linearGradient>
+    <linearGradient id="fyGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E5C887"/>
+      <stop offset="50%" stop-color="#C5A059"/>
+      <stop offset="100%" stop-color="#A6823F"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="244" height="244" rx="56" fill="url(#fyBg)"/>
+  <rect x="15" y="15" width="226" height="226" rx="48" fill="none" stroke="url(#fyGold)" stroke-width="3.5" opacity="0.85"/>
+  <!-- Modernized 1998 Calligraphic FY Ribbon Monogram -->
+  <g transform="translate(12, 10) scale(0.905)">
+    <!-- Top sweeping calligraphic ribbon + right descending S-stem (non-self-intersecting) -->
+    <path fill="#FAF8F4" d="
+      M 118 92
+      C 98 108, 66 112, 48 96
+      C 32 82, 32 54, 48 36
+      C 66 16, 108 14, 146 28
+      C 172 38, 194 52, 210 50
+      C 220 48, 218 36, 194 26
+      C 188 23, 192 20, 200 22
+      C 220 26, 228 40, 226 56
+      C 224 76, 198 86, 168 86
+      C 154 86, 146 92, 148 106
+      C 152 128, 174 148, 186 174
+      C 198 200, 188 232, 160 242
+      C 172 222, 174 196, 160 174
+      C 146 152, 126 130, 126 106
+      C 126 95, 131 86, 138 80
+      C 110 70, 82 58, 64 62
+      C 48 66, 46 82, 60 92
+      C 74 102, 98 98, 114 88
+      C 119 85, 122 89, 118 92
+      Z"/>
+    <!-- Inner left-to-bottom flowing bowl & twin inner ribbon -->
+    <path fill="#FAF8F4" d="
+      M 42 150
+      C 54 128, 76 116, 98 122
+      C 118 128, 124 148, 114 168
+      C 104 188, 92 200, 96 216
+      C 100 232, 122 238, 142 232
+      C 162 226, 166 202, 152 182
+      C 138 162, 120 144, 120 120
+      C 120 110, 124 102, 130 96
+      C 134 114, 148 134, 162 154
+      C 180 180, 182 214, 160 234
+      C 138 252, 92 250, 68 228
+      C 46 208, 44 176, 60 156
+      C 70 144, 78 136, 70 132
+      C 62 128, 50 138, 42 150
+      Z"/>
+    <!-- Right flourish droplet (champagne gold heritage accent) -->
+    <path fill="url(#fyGold)" d="
+      M 164 116
+      C 166 96, 182 86, 200 90
+      C 218 94, 224 110, 216 124
+      C 208 136, 190 136, 184 124
+      C 179 114, 184 102, 192 98
+      C 180 96, 170 104, 168 120
+      Z"/>
+  </g>
+</svg>
