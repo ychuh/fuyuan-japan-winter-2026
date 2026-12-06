@@ -3,316 +3,838 @@
   <Document>
     <name>20261207_Japan_Winter_Trip</name>
     <description>富元旅遊 2026/12/7–12/23 日本冬季行程｜名古屋・富士山・東北・北海道</description>
+    <Style id="style-food">
+      <IconStyle>
+        <color>ff2b63c4</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/shapes/dining.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="style-cafe">
+      <IconStyle>
+        <color>ff38689c</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/shapes/coffee.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="style-sight">
+      <IconStyle>
+        <color>ff6b6e2b</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/shapes/camera.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="style-stay">
+      <IconStyle>
+        <color>ff593a16</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/shapes/lodging.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="style-transit">
+      <IconStyle>
+        <color>ffa56f1d</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/shapes/parking_lot.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="style-backup">
+      <IconStyle>
+        <color>ff59a0c5</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/shapes/star.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
     <Folder>
       <name>中部・富士山 (12/7–11)</name>
       <Placemark>
         <name>西湖 療癒之里 根場</name>
+        <styleUrl>#style-backup</styleUrl>
         <description>📍 景點 · 🗻 富士山｜12/10 備選｜西湖畔 20 棟茅草屋聚落同框富士山，人少好逛可手作體驗（IG 推薦）。
 Google Maps：https://www.google.com/maps?cid=16397440285013634023</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>備選景點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/10</value>
+          </Data>
+          <Data name="優先順序">
+            <value>備選</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.6614772,35.5050023,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>朝霧高原 道之站</name>
+        <styleUrl>#style-food</styleUrl>
         <description>📍 景點 · 🍴 伴手禮｜12/9 備選｜國道 139 號沿線休息站，採買朝霧高原在地伴手禮（IG 推薦）。
 Google Maps：https://www.google.com/maps?cid=16947407297208273599</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>美食餐廳</value>
+          </Data>
+          <Data name="日期">
+            <value>12/9</value>
+          </Data>
+          <Data name="優先順序">
+            <value>備選</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.5914675,35.4136243,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>ちどり屋</name>
+        <styleUrl>#style-cafe</styleUrl>
         <description>☕ 甜點｜12/9 備選｜白絲瀑布商店街百年老店，必吃馬飼野牧場現擠牛奶霜淇淋（IG 推薦）。
 Google Maps：https://www.google.com/maps?cid=14601288468187002577</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>咖啡甜點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/9</value>
+          </Data>
+          <Data name="優先順序">
+            <value>備選</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.5884941,35.3134222,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>Shiraito Falls</name>
+        <styleUrl>#style-backup</styleUrl>
         <description>📍 景點 · 🗻 富士山｜12/9 備選｜日本瀑布百選與世界遺產，百道細流如白絲簾幕（IG 推薦）。
 Google Maps：https://www.google.com/maps?cid=660404680206738851</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>備選景點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/9</value>
+          </Data>
+          <Data name="優先順序">
+            <value>備選</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.587441,35.3128675,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>靜岡縣富士山世界遺產中心</name>
+        <styleUrl>#style-backup</styleUrl>
         <description>📍 景點 · 🗻 富士山｜12/9 備選｜倒富士山建築與頂樓展望台；1 樓免費、2 樓以上須購票（IG 推薦）。
 Google Maps：https://www.google.com/maps?cid=6860909163498435800</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>備選景點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/9</value>
+          </Data>
+          <Data name="優先順序">
+            <value>備選</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.608858,35.22378,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>Omiya Yokocho</name>
+        <styleUrl>#style-food</styleUrl>
         <description>🍴 美食｜12/9 備選｜淺間大社門前美食街，必吃 FUJIBOKU 富士宮炒麵加沙丁魚粉（IG 推薦）。
 Google Maps：https://www.google.com/maps?cid=8250961065009804901</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>美食餐廳</value>
+          </Data>
+          <Data name="日期">
+            <value>12/9</value>
+          </Data>
+          <Data name="優先順序">
+            <value>備選</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.6101105,35.2248363,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>駿河國一之宮 富士山本宮淺間大社</name>
+        <styleUrl>#style-backup</styleUrl>
         <description>📍 景點 · 🗻 富士山｜12/9 備選｜全國淺間神社總本宮，內有清澈雪水湧玉池與大鳥居（IG 推薦）。
 Google Maps：https://www.google.com/maps?cid=15566775290038374071</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>備選景點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/9</value>
+          </Data>
+          <Data name="優先順序">
+            <value>備選</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.6100257,35.2274871,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>河口湖</name>
+        <styleUrl>#style-backup</styleUrl>
         <description>🗻 富士山 · 📍 景點｜12/10 備選｜河口湖站旁平交道黃昏拍電車與富士山（IG 推薦）。
 Google Maps：https://www.google.com/maps?cid=5590097090818913517</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>備選景點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/10</value>
+          </Data>
+          <Data name="優先順序">
+            <value>備選</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.7688409,35.4982362,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>月江寺</name>
+        <styleUrl>#style-backup</styleUrl>
         <description>🗻 富士山 · 📍 景點｜12/10 備選｜富士急行線平交道拍電車與富士山同框（IG 推薦）。
 Google Maps：https://www.google.com/maps?cid=1598774986202144066</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>備選景點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/10</value>
+          </Data>
+          <Data name="優先順序">
+            <value>備選</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.7980699,35.493172,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>7-Eleven</name>
+        <styleUrl>#style-backup</styleUrl>
         <description>🗻 富士山 · 📍 網紅景點｜12/9 備選｜富士市路邊 7-11 與富士山同框（IG 推薦）。
 Google Maps：https://www.google.com/maps?cid=4866779744929448991</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>備選景點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/9</value>
+          </Data>
+          <Data name="優先順序">
+            <value>備選</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.6641788,35.1527029,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>Fuji-Honcho Main Street</name>
+        <styleUrl>#style-backup</styleUrl>
         <description>🗻 富士山 · 📍 景點｜12/9 備選｜富士站西側本町商店街筆直對望富士山（IG 推薦）。
 Google Maps：https://www.google.com/maps?cid=2740971837319732584</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>備選景點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/9</value>
+          </Data>
+          <Data name="優先順序">
+            <value>備選</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.6506296,35.1531727,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>精進湖</name>
+        <styleUrl>#style-backup</styleUrl>
         <description>🪞 逆富士 · 🗻 富士山｜12/10 備選｜精進湖拍子抱富士倒影，湖面平靜少人（IG 推薦）。
 Google Maps：https://www.google.com/maps?cid=5683919014869928784</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>備選景點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/10</value>
+          </Data>
+          <Data name="優先順序">
+            <value>備選</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.6075698,35.4901675,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>富士山と新幹線</name>
+        <styleUrl>#style-backup</styleUrl>
         <description>🗻 富士山 · 📍 景點｜12/9 備選｜富士市中里高架新幹線與富士山同框（IG 推薦）。
 Google Maps：https://www.google.com/maps?cid=7430574820082214811</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>備選景點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/9</value>
+          </Data>
+          <Data name="優先順序">
+            <value>備選</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.7261962,35.1505512,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>Jura Noire</name>
+        <styleUrl>#style-sight</styleUrl>
         <description>地址：1487 Yamanaka, Yamanakako, Minamitsuru District, Yamanashi 401-0501, Japan
 Google Maps：https://www.google.com/maps?cid=15771144995597828823</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>景點</value>
+          </Data>
+          <Data name="日期">
+            <value>彈性</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.8557009,35.4295938,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>久保田一竹美術館</name>
+        <styleUrl>#style-backup</styleUrl>
         <description>📍 美術館｜12/10 備選｜看一竹辻花染和服。
 Google Maps：https://www.google.com/maps?cid=12093708946715140316</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>備選景點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/10</value>
+          </Data>
+          <Data name="優先順序">
+            <value>備選</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.7598324,35.527324,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>Shirakawagō Seseragi Park Parking Lot.</name>
+        <styleUrl>#style-sight</styleUrl>
         <description>🚗 停車 · 📍 景點｜12/8｜停車後過吊橋步行進白川鄉合掌村。
 Google Maps：https://www.google.com/maps?cid=3091395105495543099</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>景點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/8</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>136.9027126,36.2573324,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>高山陣屋</name>
+        <styleUrl>#style-sight</styleUrl>
         <description>📍 歷史景點｜12/8–9｜高山老街旁的江戶時代官署。
 Google Maps：https://www.google.com/maps?cid=11021987317374357985</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>景點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/8, 12/9</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>137.2576045,36.1396312,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>宮川朝市</name>
+        <styleUrl>#style-food</styleUrl>
         <description>🍴 市集・點心｜12/9 清晨｜沿宮川散步、吃小點。
 Google Maps：https://www.google.com/maps?cid=5487124927485698262</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>美食餐廳</value>
+          </Data>
+          <Data name="日期">
+            <value>12/9</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>137.2579466,36.144704,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>名古屋城</name>
+        <styleUrl>#style-sight</styleUrl>
         <description>📍 景點｜12/7｜名古屋城、本丸御殿。
 Google Maps：https://www.google.com/maps?cid=13390302821165147767</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>景點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/7</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>136.8996883,35.1847501,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>下吉田</name>
+        <styleUrl>#style-transit</styleUrl>
         <description>🚉 交通｜12/10｜下吉田站，步行到新倉山淺間公園。
 Google Maps：https://www.google.com/maps?cid=10703689836548421775</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>交通停車</value>
+          </Data>
+          <Data name="日期">
+            <value>12/10</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.8032647,35.4976962,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>忍野八海</name>
+        <styleUrl>#style-sight</styleUrl>
         <description>📍 景點 · 🗻 富士山｜12/9 或 12/10｜湧泉池、茅草屋和富士山。
 Google Maps：https://www.google.com/maps?cid=1601773399916388209</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>景點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/9, 12/10</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.8324749,35.4600674,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>長池親水公園</name>
+        <styleUrl>#style-sight</styleUrl>
         <description>🪞 逆富士 · 🗻 富士山｜12/9｜山中湖北岸，風小看倒影。
 Google Maps：https://www.google.com/maps?cid=8566570063039526471</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>景點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/9</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.8711827,35.4270454,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>新倉山淺間公園</name>
+        <styleUrl>#style-sight</styleUrl>
         <description>🗻 富士山 · 📍 網紅景點｜12/10｜忠靈塔同框，階梯留意結冰。
 Google Maps：https://www.google.com/maps?cid=10371357274634952829</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>景點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/10</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.80163,35.5013898,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>Starbucks Coffee - Fujikawa Service Area (Outbound)</name>
+        <styleUrl>#style-cafe</styleUrl>
         <description>☕ 咖啡 · 🗻 富士山｜12/9 備選｜富士川服務區下行店，不為它折返。
 Google Maps：https://www.google.com/maps?cid=4103901371086573040</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>咖啡甜點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/9</value>
+          </Data>
+          <Data name="優先順序">
+            <value>備選</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.6201759,35.1591169,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>星巴克 富士吉田店</name>
+        <styleUrl>#style-cafe</styleUrl>
         <description>☕ 咖啡 · 🗻 富士山｜12/10｜富士吉田店，天晴再拍山景。
 Google Maps：https://www.google.com/maps?cid=4603094229908257735</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>咖啡甜點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/10</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.807751,35.4752222,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>富士大石花園平台</name>
+        <styleUrl>#style-cafe</styleUrl>
         <description>☕ 咖啡・點心｜12/10｜Hana Terrace，逛大石公園後順路。
 Google Maps：https://www.google.com/maps?cid=7076288816147999632</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>咖啡甜點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/10</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.744738,35.5230487,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>大石公園</name>
+        <styleUrl>#style-sight</styleUrl>
         <description>🗻 富士山 · 📍 景點｜12/10｜河口湖北岸，拍湖面與富士山。
 Google Maps：https://www.google.com/maps?cid=11686369390762469636</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>景點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/10</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.7457522,35.522904,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>牛たん料理 閣 ブランドーム本店</name>
+        <styleUrl>#style-food</styleUrl>
         <description>🍴 餐廳｜12/11 仙台晚餐｜炭火牛舌、番茄沙拉。
 Google Maps：https://www.google.com/maps?cid=16837222147962109236</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>美食餐廳</value>
+          </Data>
+          <Data name="日期">
+            <value>12/11</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>140.8720751,38.261364,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>Maruaki Old Town Branch</name>
+        <styleUrl>#style-food</styleUrl>
         <description>🍴 餐廳｜12/8 高山晚餐｜飛驒牛燒肉；想吃壽喜燒先確認。
 Google Maps：https://www.google.com/maps?cid=1152567069633017359</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>美食餐廳</value>
+          </Data>
+          <Data name="日期">
+            <value>12/8</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>137.2600035,36.1424134,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>大和的大銀杏</name>
+        <styleUrl>#style-backup</styleUrl>
         <description>🌳 銀杏 · 📍 拍照｜12/9 備選｜豐川，看葉況才下交流道。
 Google Maps：https://www.google.com/maps?cid=17273568401336413596</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>備選景點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/9</value>
+          </Data>
+          <Data name="優先順序">
+            <value>備選</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>137.4292643,34.8492224,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>Maruya Honten - JR Nagoya Station</name>
+        <styleUrl>#style-food</styleUrl>
         <description>🍴 餐廳｜12/7 名古屋必吃｜鰻魚三吃，名古屋站內。
 Google Maps：https://www.google.com/maps?cid=2801435609551831338</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>美食餐廳</value>
+          </Data>
+          <Data name="日期">
+            <value>12/7</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>136.8818247,35.1690306,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>ほうとう (餺飥) 不動 河口湖北本店</name>
+        <styleUrl>#style-food</styleUrl>
         <description>🍴 餐廳｜12/9 晚餐備選｜鍋煮餺飥；平日 16:00 後先確認是否提早收。
 Google Maps：https://www.google.com/maps?cid=14826163660245978329</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>美食餐廳</value>
+          </Data>
+          <Data name="日期">
+            <value>12/9</value>
+          </Data>
+          <Data name="優先順序">
+            <value>備選</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.7738021,35.5226775,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>吉田のうどんくらよし</name>
+        <styleUrl>#style-food</styleUrl>
         <description>🍴 餐廳｜12/10 午餐｜肉天吉田烏龍麵，11:00–14:00。
 Google Maps：https://www.google.com/maps?cid=11229995466214359803</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>美食餐廳</value>
+          </Data>
+          <Data name="日期">
+            <value>12/10</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.7377065,35.4924522,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>Fujiyoshida Shiei Honmachidori Parking Lot</name>
+        <styleUrl>#style-sight</styleUrl>
         <description>🚗 停車 · 📍 網紅景點｜12/10｜本町通市營停車場，停好再步行拍照。
 Google Maps：https://www.google.com/maps?cid=15838913255081028053</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>景點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/10</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.80383,35.4923145,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>富士山夢之大橋</name>
+        <styleUrl>#style-sight</styleUrl>
         <description>🗻 富士山 · 📍 網紅景點｜12/9｜富士市大橋，依現場指引停車和拍照。
 Google Maps：https://www.google.com/maps?cid=2581878181426727470</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>景點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/9</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.6760618,35.1514403,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>Ubuyagasaki</name>
+        <styleUrl>#style-sight</styleUrl>
         <description>🪞 逆富士 · 🗻 富士山｜12/10 或 12/11 清晨｜產屋ヶ崎，風小湖面平時拍倒影。
 Google Maps：https://www.google.com/maps?cid=11576718727659318968</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>景點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/10, 12/11</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.7659103,35.5126604,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>Kosaku Kawaguchiko Hoto Noodles</name>
+        <styleUrl>#style-food</styleUrl>
         <description>🍴 餐廳｜12/10 備選｜甲州南瓜餺飥。12/9 15:00 提早關門。
 Google Maps：https://www.google.com/maps?cid=16551940223285880941</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>美食餐廳</value>
+          </Data>
+          <Data name="日期">
+            <value>12/10, 12/9</value>
+          </Data>
+          <Data name="優先順序">
+            <value>備選</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.7568631,35.4957481,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>山麓園</name>
+        <styleUrl>#style-food</styleUrl>
         <description>🍴 餐廳｜12/10 晚餐首選｜古民家圍爐烤串，信玄套餐含餺飥。17:30 最後點餐。
 Google Maps：https://www.google.com/maps?cid=5989037126957775607</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>美食餐廳</value>
+          </Data>
+          <Data name="日期">
+            <value>12/10</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.7677082,35.4934587,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>羅森便利商店 河口湖車站前店</name>
+        <styleUrl>#style-sight</styleUrl>
         <description>📍 網紅景點 · 🗻 富士山｜12/10｜河口湖站前 LAWSON。請留在人行道並遵守現場指引。
 Google Maps：https://www.google.com/maps?cid=6997495198343809878</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>景點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/10</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>138.7671672,35.4986175,0</coordinates>
         </Point>
@@ -322,40 +844,100 @@ Google Maps：https://www.google.com/maps?cid=6997495198343809878</description>
       <name>東北・仙台青森 (12/12–13)</name>
       <Placemark>
         <name>鹽釜水產市場</name>
+        <styleUrl>#style-food</styleUrl>
         <description>🍴 海鮮市場｜12/13 早上備選｜挑鮪魚和其他海鮮，自組海鮮丼。
 Google Maps：https://www.google.com/maps?cid=12168752546241493882</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>美食餐廳</value>
+          </Data>
+          <Data name="日期">
+            <value>12/13</value>
+          </Data>
+          <Data name="優先順序">
+            <value>備選</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>141.0438428,38.3273583,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>A-FACTORY</name>
+        <styleUrl>#style-cafe</styleUrl>
         <description>☕ 咖啡・點心｜12/13｜青森港邊，蘋果派與蘋果酒。
 Google Maps：https://www.google.com/maps?cid=1416389673482272746</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>咖啡甜點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/13</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>140.7349272,40.8299965,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>仙台朝市</name>
+        <styleUrl>#style-food</styleUrl>
         <description>🍴 海鮮市場｜12/12 早餐｜海鮮丼；12/13 週日休。
 Google Maps：https://www.google.com/maps?cid=2267070710911775829</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>美食餐廳</value>
+          </Data>
+          <Data name="日期">
+            <value>12/12, 12/13</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>140.8786683,38.258796,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>銀山溫泉服務處</name>
+        <styleUrl>#style-stay</styleUrl>
         <description>♨️ 溫泉 · 📍 景點｜12/12 備選｜銀山溫泉街，先確認一日遊與交通。
 Google Maps：https://www.google.com/maps?cid=11801406659881473060</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>住宿溫泉</value>
+          </Data>
+          <Data name="日期">
+            <value>12/12</value>
+          </Data>
+          <Data name="優先順序">
+            <value>備選</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>140.5301467,38.5705034,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>宮城藏王狐狸村</name>
+        <styleUrl>#style-sight</styleUrl>
         <description>📍 動物景點｜12/12 首選｜仙台搭車到白石藏王，再轉巴士／計程車。
 Google Maps：https://www.google.com/maps?cid=6471726852185138137</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>景點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/12</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>140.5303615,38.0408296,0</coordinates>
         </Point>
@@ -365,48 +947,120 @@ Google Maps：https://www.google.com/maps?cid=6471726852185138137</description>
       <name>北海道 (12/14–23)</name>
       <Placemark>
         <name>小樽運河</name>
+        <styleUrl>#style-sight</styleUrl>
         <description>📍 景點 · 🌃 夜景｜12/20｜傍晚拍運河和倉庫倒影。
 Google Maps：https://www.google.com/maps?cid=355229862189438753</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>景點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/20</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>141.0021176,43.199041,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>新千歲機場</name>
+        <styleUrl>#style-transit</styleUrl>
         <description>🚉 交通｜12/23｜飛回台灣。
 Google Maps：https://www.google.com/maps?cid=1925957880204657142</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>交通停車</value>
+          </Data>
+          <Data name="日期">
+            <value>12/23</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>141.6866364,42.7791317,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>金森紅磚倉庫</name>
+        <styleUrl>#style-sight</styleUrl>
         <description>📍 景點 · 🌃 夜景｜12/14–15｜函館港灣紅磚倉庫、聖誕燈景。
 Google Maps：https://www.google.com/maps?cid=1042983134241268216</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>景點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/14, 12/15</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>140.7163777,41.7664927,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>函館朝市</name>
+        <styleUrl>#style-food</styleUrl>
         <description>🍴 海鮮市場｜12/15 早餐｜海鮮丼、烤海鮮。
 Google Maps：https://www.google.com/maps?cid=17926985682041659219</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>美食餐廳</value>
+          </Data>
+          <Data name="日期">
+            <value>12/15</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>140.7252603,41.7722821,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>白金青池</name>
+        <styleUrl>#style-sight</styleUrl>
         <description>📍 景點 · 🌃 夜景｜12/19 暫排｜美瑛冬季點燈，先確認往返巴士。
 Google Maps：https://www.google.com/maps?cid=345959270472972190</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>景點</value>
+          </Data>
+          <Data name="日期">
+            <value>12/19</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>142.6142144,43.4934738,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
         <name>Toyako Onsen</name>
+        <styleUrl>#style-stay</styleUrl>
         <description>♨️ 溫泉｜12/16｜洞爺湖住一晚，住宿未定。
 Google Maps：https://www.google.com/maps?cid=5814275204008241606</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>住宿溫泉</value>
+          </Data>
+          <Data name="日期">
+            <value>12/16</value>
+          </Data>
+          <Data name="優先順序">
+            <value>主行程</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>140.8175504,42.5642705,0</coordinates>
         </Point>
@@ -416,8 +1070,20 @@ Google Maps：https://www.google.com/maps?cid=5814275204008241606</description>
       <name>其他備選據點</name>
       <Placemark>
         <name>Shichirigahama Beach</name>
+        <styleUrl>#style-backup</styleUrl>
         <description>🗻 富士山 · 📍 景點｜備選｜鎌倉海岸遠眺富士山與海景，距本次河口湖路線較遠（IG 推薦）。
 Google Maps：https://www.google.com/maps?cid=11344940212826062752</description>
+        <ExtendedData>
+          <Data name="類型">
+            <value>備選景點</value>
+          </Data>
+          <Data name="日期">
+            <value>彈性</value>
+          </Data>
+          <Data name="優先順序">
+            <value>備選</value>
+          </Data>
+        </ExtendedData>
         <Point>
           <coordinates>139.513901,35.3043891,0</coordinates>
         </Point>
