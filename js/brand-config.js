@@ -36,11 +36,11 @@ export const BRAND_CONFIG = {
       {
         id: 'current-trip',
         prefecture: '本趟專屬客製',
-        title: '2026 日本冬季 17 天｜名古屋・富士山・北海道',
-        tags: ['專屬客製', '即時同步'],
-        access: '本趟專屬清單',
-        summary: '依本次 12/7–12/23 動線客製，整合 17 天主行程、住宿與最新 IG 私房備選據點。',
-        url: 'https://www.google.com/maps/placelists/list/ZUUgQ5KNEnp5emVGWnfCRw',
+        title: '20261207_Japan_Winter_Trip｜名古屋・富士山・北海道',
+        tags: ['專屬客製', 'My Maps 即時同步'],
+        access: '本趟專屬地圖',
+        summary: '依本次 12/7–12/23 動線建立於 Google 我的地圖（分區圖層），整合 17 天主行程、住宿與最新 IG 私房備選據點。',
+        url: 'https://www.google.com/maps/d/viewer?mid=1wgTf_b6xifPFz2_o8vpu5dRLdVTpwsU',
         isCurrent: true
       },
       {

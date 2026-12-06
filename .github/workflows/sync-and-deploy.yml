@@ -32,19 +32,19 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Sync Google Maps Saved List
+      - name: Sync Google My Maps KML (20261207_Japan_Winter_Trip)
         run: python scripts/sync_gmaps_list.py
 
-      - name: Commit updated Google Maps list if changed
+      - name: Commit updated Google My Maps data if changed
         run: |
           if ! git diff --quiet data/gmaps-list.json; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/gmaps-list.json
-            git commit -m "chore: sync Google Maps saved list"
+            git commit -m "chore: sync Google My Maps (20261207_Japan_Winter_Trip)"
             git push
           else
-            echo "No changes in Google Maps saved list."
+            echo "No changes in Google My Maps data."
           fi
 
       - name: Prepare GitHub Pages artifact directory

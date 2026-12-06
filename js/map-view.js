@@ -4,7 +4,7 @@
  */
 
 const GMAPS_LIST_URL =
-  'https://www.google.com/maps/placelists/list/ZUUgQ5KNEnp5emVGWnfCRw';
+  'https://www.google.com/maps/d/viewer?mid=1wgTf_b6xifPFz2_o8vpu5dRLdVTpwsU';
 
 const TILE_URL =
   'https://tile.openstreetmap.org/{z}/{x}/{y}.png';

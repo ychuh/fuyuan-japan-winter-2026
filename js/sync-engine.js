@@ -6,8 +6,9 @@
  *   3. Manual JSON / raw Google entitylist XSSI paste import
  */
 
-export const DEFAULT_LIST_ID = 'ZUUgQ5KNEnp5emVGWnfCRw';
-export const DEFAULT_LIST_URL = `https://www.google.com/maps/placelists/list/${DEFAULT_LIST_ID}`;
+export const DEFAULT_LIST_ID = '1wgTf_b6xifPFz2_o8vpu5dRLdVTpwsU';
+export const DEFAULT_LIST_URL = `https://www.google.com/maps/d/viewer?mid=${DEFAULT_LIST_ID}`;
+export const DEFAULT_EDIT_URL = `https://www.google.com/maps/d/edit?mid=${DEFAULT_LIST_ID}`;
 
 const CACHE_KEY = 'jwt2026_gmaps_cache';
 const PROXY_KEY = 'jwt2026_gmaps_proxy_url';
@@ -233,9 +234,86 @@ function normalizeParsedPayload(parsed) {
   };
 }
 
+function parseKmlText(kmlText) {
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(kmlText, 'text/xml');
+  const title = doc.querySelector('Document > name')?.textContent?.trim() || '20261207_Japan_Winter_Trip';
+  const description = doc.querySelector('Document > description')?.textContent?.trim() || '';
+  const placemarks = Array.from(doc.querySelectorAll('Placemark'));
+  const items = [];
+
+  for (const pm of placemarks) {
+    const name = pm.querySelector('name')?.textContent?.trim() || '';
+    const rawDesc = pm.querySelector('description')?.textContent || '';
+    const coordsText = pm.querySelector('Point > coordinates')?.textContent?.trim() || '';
+    const parts = coordsText.split(',');
+    if (parts.length < 2) continue;
+    const lng = Number(parts[0]);
+    const lat = Number(parts[1]);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+
+    const cleanText = rawDesc.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').trim();
+    const cidMatch = cleanText.match(/[?&]cid=(\d+)/);
+    const cid = cidMatch ? cidMatch[1] : null;
+    let address = '';
+    const noteLines = [];
+    for (const line of cleanText.split('\n')) {
+      const s = line.trim();
+      if (!s) continue;
+      if (s.startsWith('地址：')) {
+        address = s.slice(3).trim();
+      } else if (!s.startsWith('Google Maps：') && !s.startsWith('https://www.google.com/maps')) {
+        noteLines.push(s);
+      }
+    }
+    const note = noteLines.join('\n').trim();
+    const folder = pm.closest('Folder');
+    const layer = folder?.querySelector(':scope > name')?.textContent?.trim() || '';
+
+    items.push({
+      name,
+      note,
+      address,
+      layer,
+      lat: Number(lat.toFixed(7)),
+      lng: Number(lng.toFixed(7)),
+      cid,
+      ftid: null,
+      mid: DEFAULT_LIST_ID,
+      url: cid
+        ? `https://www.google.com/maps?cid=${cid}`
+        : `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`,
+      dirUrl: `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`,
+      createdAt: null,
+      updatedAt: null,
+      parsedDates: parseDatesFromNote(note),
+      parsedCategory: parseCategoryFromNote(note, name),
+      isBackup: note.includes('備選'),
+    });
+  }
+
+  return {
+    listMeta: {
+      id: DEFAULT_LIST_ID,
+      title,
+      description,
+      author: '富元旅遊',
+      count: items.length,
+      createdAt: null,
+      updatedAt: new Date().toISOString(),
+      url: DEFAULT_LIST_URL,
+      editUrl: DEFAULT_EDIT_URL,
+    },
+    items,
+  };
+}
+
 function parseAnyGmapsText(rawText) {
   const trimmed = String(rawText || '').trim();
   if (!trimmed) throw new Error('輸入內容為空');
+  if (trimmed.startsWith('<?xml') || trimmed.includes('<kml')) {
+    return parseKmlText(trimmed);
+  }
   if (trimmed.startsWith(")]}'") || trimmed.startsWith('[')) {
     return parseRawEntityList(trimmed);
   }

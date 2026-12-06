@@ -1,71 +1,43 @@
 /**
- * Optional Cloudflare Worker CORS proxy for sub-second Google Maps Saved List sync.
- *
- * Deploy free on Cloudflare Workers (100,000 req/day free tier):
- *   1. Create a Worker in Cloudflare Dashboard and paste this file.
- *   2. Optionally set env var DEFAULT_LIST_ID (defaults to ZUUgQ5KNEnp5emVGWnfCRw).
- *   3. Paste your Worker URL (e.g. https://gmaps-sync.yourname.workers.dev)
- *      into the PWA's「同步設定」modal for instant live sync from your phone.
+ * Optional Cloudflare Worker CORS Proxy for Sub-Second Google My Maps Live Sync
+ * Deploy for free on Cloudflare Workers (100k req/day free tier), then paste the
+ * Worker URL into the PWA's「同步設定」modal for instant phone-side sync.
  */
 
-const DEFAULT_LIST_ID = 'ZUUgQ5KNEnp5emVGWnfCRw';
-
-const CORS_HEADERS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'GET, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
-};
+const DEFAULT_MYMAPS_ID = '1wgTf_b6xifPFz2_o8vpu5dRLdVTpwsU';
 
 export default {
-  async fetch(request, env) {
+  async fetch(request) {
     if (request.method === 'OPTIONS') {
-      return new Response(null, { status: 204, headers: CORS_HEADERS });
-    }
-    if (request.method !== 'GET') {
-      return new Response(JSON.stringify({ error: 'Method not allowed' }), {
-        status: 405,
-        headers: { ...CORS_HEADERS, 'Content-Type': 'application/json; charset=utf-8' },
+      return new Response(null, {
+        headers: {
+          'Access-Control-Allow-Origin': '*',
+          'Access-Control-Allow-Methods': 'GET, OPTIONS',
+          'Access-Control-Allow-Headers': 'Content-Type',
+        },
       });
     }
 
     const reqUrl = new URL(request.url);
-    const listId = (reqUrl.searchParams.get('id') || env?.DEFAULT_LIST_ID || DEFAULT_LIST_ID).trim();
-    if (!/^[A-Za-z0-9_-]{8,64}$/.test(listId)) {
-      return new Response(JSON.stringify({ error: 'Invalid list id' }), {
-        status: 400,
-        headers: { ...CORS_HEADERS, 'Content-Type': 'application/json; charset=utf-8' },
-      });
-    }
+    const mid = (reqUrl.searchParams.get('mid') || reqUrl.searchParams.get('id') || DEFAULT_MYMAPS_ID).trim();
+    const upstream = `https://www.google.com/maps/d/kml?mid=${encodeURIComponent(mid)}&forcekml=1`;
 
-    const upstream =
-      `https://www.google.com/maps/preview/entitylist/getlist` +
-      `?authuser=0&hl=zh-TW&gl=tw&pb=!1m1!1s${encodeURIComponent(listId)}!2e2!3e2!4i500!16b1`;
+    const res = await fetch(upstream, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (compatible; FuyuanTravelSync/2.0)',
+        'Accept-Language': 'zh-TW,zh;q=0.9,en;q=0.8',
+      },
+      cf: { cacheTtl: 30, cacheEverything: true },
+    });
 
-    try {
-      const res = await fetch(upstream, {
-        headers: { 'Accept-Language': 'zh-TW,zh;q=0.9,en;q=0.8' },
-        cf: { cacheTtl: 30, cacheEverything: true },
-      });
-      if (!res.ok) {
-        return new Response(JSON.stringify({ error: `Upstream HTTP ${res.status}` }), {
-          status: 502,
-          headers: { ...CORS_HEADERS, 'Content-Type': 'application/json; charset=utf-8' },
-        });
-      }
-      const body = await res.text();
-      return new Response(body, {
-        status: 200,
-        headers: {
-          ...CORS_HEADERS,
-          'Content-Type': 'text/plain; charset=utf-8',
-          'Cache-Control': 'public, max-age=30',
-        },
-      });
-    } catch (err) {
-      return new Response(JSON.stringify({ error: String(err?.message || err) }), {
-        status: 502,
-        headers: { ...CORS_HEADERS, 'Content-Type': 'application/json; charset=utf-8' },
-      });
-    }
+    const body = await res.text();
+    return new Response(body, {
+      status: res.status,
+      headers: {
+        'Content-Type': 'application/vnd.google-earth.kml+xml; charset=UTF-8',
+        'Access-Control-Allow-Origin': '*',
+        'Cache-Control': 'public, max-age=30',
+      },
+    });
   },
 };
