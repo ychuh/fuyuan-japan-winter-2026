@@ -865,3 +865,21 @@
 .map-btn--day:hover {
   background: var(--map-ivory);
 }
+
+
+/* Data-saver offline vector toggle chip */
+.map-chip--datasaver {
+  flex: 0 0 auto;
+  border-color: rgba(197, 160, 89, 0.5);
+  color: #6b4e16;
+}
+.map-chip--datasaver.is-active {
+  background: #c5a059;
+  border-color: #c5a059;
+  color: #163a59;
+  font-weight: 700;
+}
+.map-svg-fallback[hidden],
+.map-canvas[hidden] {
+  display: none !important;
+}

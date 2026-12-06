@@ -903,6 +903,19 @@ function renderActiveDay() {
       ? `餐食約 NT$${day.foodCost.minTwd}–${day.foodCost.maxTwd}`
       : '';
 
+  const gmapsRouteSegs = buildDayGmapsRouteUrls(dateStr, dayPlaces);
+  const gmapsRouteHtml = gmapsRouteSegs.length
+    ? gmapsRouteSegs
+        .map((seg, idx) => {
+          const label =
+            gmapsRouteSegs.length === 1
+              ? `Google Maps 當日全點路線（${seg.count}點）↗`
+              : `Google Maps 路線 ${idx + 1}（第${seg.startIdx}–${seg.endIdx}點）↗`;
+          return `<a class="btn btn-gmaps btn-sm" href="${esc(seg.url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+        })
+        .join('')
+    : '';
+
   host.innerHTML = `
     <article class="day-card">
       <div class="day-card-head">
@@ -916,6 +929,7 @@ function renderActiveDay() {
         </div>
         <div class="day-head-actions">
           ${officialLinkHtml}
+          ${gmapsRouteHtml}
           <button type="button" class="btn btn-outline btn-sm" data-open-day-map="${esc(dateStr)}">在地圖看今日</button>
           <button type="button" class="btn btn-ghost btn-sm" data-share-day="${esc(dateStr)}">分享這天</button>
         </div>
@@ -1058,6 +1072,73 @@ function ensureMapMounted() {
   mapInitialized = true;
 }
 
+function buildDayGmapsRouteUrls(dateStr, places) {
+  const valid = (places || []).filter(
+    (p) => Number.isFinite(Number(p.lat)) && Number.isFinite(Number(p.lng))
+  );
+  // Deduplicate very close coordinates (~30m) while preserving order
+  const unique = [];
+  for (const p of valid) {
+    const lat = Number(p.lat);
+    const lng = Number(p.lng);
+    const dup = unique.some(
+      (u) => Math.abs(u.lat - lat) < 0.0003 && Math.abs(u.lng - lng) < 0.0003
+    );
+    if (!dup) unique.push({ lat, lng, name: p.name });
+  }
+  if (unique.length < 2) return [];
+
+  // Google Maps /dir/ handles up to 10 stops cleanly per URL; chunk overlapping by 1 stop if >10
+  const maxStops = 10;
+  const segments = [];
+  for (let i = 0; i < unique.length; i += maxStops - 1) {
+    const slice = unique.slice(i, i + maxStops);
+    if (slice.length < 2) break;
+    const coordsPath = slice.map((s) => `${s.lat.toFixed(6)},${s.lng.toFixed(6)}`).join('/');
+    segments.push({
+      url: `https://www.google.com/maps/dir/${coordsPath}`,
+      count: slice.length,
+      startIdx: i + 1,
+      endIdx: i + slice.length,
+    });
+    if (i + maxStops >= unique.length) break;
+  }
+  return segments;
+}
+
+function renderMapGmapsBar() {
+  const bar = document.getElementById('map-gmaps-bar');
+  if (!bar) return;
+
+  const listCount = state.mergedPlaces.filter((p) => p.gmaps?.isFromList).length;
+  const activeDate = state.mapDayDate === 'all' ? state.activeDayDate : state.mapDayDate;
+  const dayObj = DAYS.find((d) => getDayDate(d) === activeDate);
+  const dayPlaces = dayObj ? getPlacesForDay(dayObj) : [];
+  const segs = buildDayGmapsRouteUrls(activeDate, dayPlaces);
+
+  const routeBtnsHtml = segs.length
+    ? segs
+        .map((seg, idx) => {
+          const label =
+            segs.length === 1
+              ? `Google Maps ${activeDate} 全點路線（${seg.count}點）↗`
+              : `${activeDate} 路線 ${idx + 1}（${seg.startIdx}–${seg.endIdx}）↗`;
+          return `<a class="map-gmaps-btn map-gmaps-btn--primary" href="${esc(seg.url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+        })
+        .join('')
+    : '';
+
+  bar.innerHTML = `
+    <a class="map-gmaps-btn map-gmaps-btn--list" href="${esc(DEFAULT_LIST_URL)}" target="_blank" rel="noopener">
+      在 Google Maps 開啟本趟清單${listCount ? `（${listCount}）` : ''} ↗
+    </a>
+    ${routeBtnsHtml}
+    <button type="button" class="map-gmaps-btn map-gmaps-btn--catalog" data-jump-catalog>
+      富元各縣市攻略庫
+    </button>
+  `;
+}
+
 function renderMapDayBar() {
   const bar = document.getElementById('map-day-bar');
   if (!bar) return;
@@ -1070,6 +1151,7 @@ function renderMapDayBar() {
     }),
   ];
   bar.innerHTML = items.join('');
+  renderMapGmapsBar();
 }
 
 function syncMapView(selectedPlaceId) {
@@ -1348,13 +1430,13 @@ function renderGuideTab() {
 
       <section class="section-card">
         <div class="section-card-head">
-          <p class="eyebrow">GOOGLE MAPS LIVE SYNC &amp; PWA</p>
-          <h3>Google Maps 清單連動與離線安裝</h3>
+          <p class="eyebrow">GOOGLE MAPS LIVE SYNC &amp; OFFLINE GUIDE</p>
+          <h3>Google Maps 離線地圖下載 3 步驟與即時同步</h3>
         </div>
         <ul class="guide-list">
-          <li>在手機 Google Maps 編輯已儲存清單（新增景點、更新備註，或在備註中加上日期如 <code>12/13</code>），本 App 即可自動同步顯示。</li>
-          <li>已內建 GitHub Actions 每 30 分鐘自動抓取清單，也可於同步視窗設定 Cloudflare Worker 實現秒級即時同步。</li>
-          <li>點擊「安裝」加入手機主畫面後，所有文字與 53 張景點照片皆會快取於本機，無網路也能流暢查詢。</li>
+          <li><strong>步驟 1（台灣 Wi-Fi 下載離線區）</strong>：打開手機 Google Maps App → 點右上角大頭貼 → <strong>「離線地圖」→「選取自己的地圖」</strong>，框選「中部・富士山」「東北」「北海道」並下載，開車導航進山區 0 流量也能順暢導航。</li>
+          <li><strong>步驟 2（一鍵收藏整份清單）</strong>：點擊下方「開啟 Google Maps 清單」，在 Google Maps 內點「追蹤／儲存」，以後打開地圖就能直接看到全部 51 處標記。</li>
+          <li><strong>步驟 3（App 雙軌省流量）</strong>：本 App 已離線快取全部文字、53 張景點照片，以及您滑過的街道圖磚；地圖頁也可隨時切換「省流量」零圖磚模式。</li>
         </ul>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
           <button type="button" class="btn btn-wine btn-sm" data-open-modal="modal-sync">開啟同步設定</button>
@@ -1363,6 +1445,63 @@ function renderGuideTab() {
         </div>
       </section>
     </div>
+
+    ${(() => {
+      const catalog = BRAND_CONFIG?.gmapsCatalog;
+      if (!catalog || !Array.isArray(catalog.lists)) return '';
+      const listCount = state.mergedPlaces.filter((p) => p.gmaps?.isFromList).length;
+      return `
+        <section class="section-card catalog-section" id="fuyuan-maps-catalog" aria-label="富元日本縣市攻略地圖庫">
+          <div class="section-card-head">
+            <p class="eyebrow">FUYUAN CURATED MAPS CATALOG · 縣市攻略地圖庫</p>
+            <h2>${esc(catalog.heading || '富元日本縣市攻略地圖庫')}</h2>
+            <p class="section-desc">${esc(catalog.subheading || '')}</p>
+          </div>
+          <div class="catalog-grid">
+            ${catalog.lists
+              .map((item) => {
+                const hasUrl = Boolean(item.url);
+                const isCurrent = Boolean(item.isCurrent);
+                return `
+                  <article class="catalog-card ${isCurrent ? 'is-current' : ''}">
+                    <div class="catalog-card-top">
+                      <span class="catalog-pref">${esc(item.prefecture)}</span>
+                      <span class="catalog-access ${isCurrent ? 'is-custom' : ''}">${esc(item.access || '唯讀公開攻略')}</span>
+                    </div>
+                    <h3 class="catalog-title">${esc(item.title)}</h3>
+                    <p class="catalog-summary">${esc(item.summary)}</p>
+                    <div class="catalog-tags">
+                      ${(item.tags || []).map((t) => `<span class="catalog-tag">${esc(t)}</span>`).join('')}
+                      ${isCurrent && listCount ? `<span class="catalog-tag is-count">已同步 ${listCount} 處</span>` : ''}
+                    </div>
+                    <div class="catalog-actions">
+                      ${
+                        hasUrl
+                          ? `<a class="btn ${isCurrent ? 'btn-gmaps' : 'btn-outline'} btn-sm" href="${esc(item.url)}" target="_blank" rel="noopener">${isCurrent ? '開啟本趟 Google Maps 清單 ↗' : '收藏唯讀攻略清單 ↗'}</a>`
+                          : `<span class="catalog-soon">公開唯讀攻略整理中・可向規劃師索取</span>`
+                      }
+                    </div>
+                  </article>
+                `;
+              })
+              .join('')}
+          </div>
+          ${
+            catalog.customCta
+              ? `
+                <div class="catalog-cta">
+                  <div>
+                    <span class="catalog-cta-badge">${esc(catalog.customCta.badge || '專屬客製服務')}</span>
+                    <h3>${esc(catalog.customCta.title || '')}</h3>
+                    <p>${esc(catalog.customCta.desc || '')}</p>
+                  </div>
+                </div>
+              `
+              : ''
+          }
+        </section>
+      `;
+    })()}
 
     ${GUIDE_DATA?.disclaimer ? `<p class="section-desc" style="margin-top:8px;text-align:center">${esc(GUIDE_DATA.disclaimer)}</p>` : ''}
     <footer class="agency-footer">
@@ -1499,6 +1638,8 @@ function applyGmapsData(gmapsData) {
   renderBanner();
   renderActiveDay();
   renderGmapsLiveSection();
+  renderMapGmapsBar();
+  if (state.activeTab === 'guide') renderGuideTab();
   if (mapInitialized) syncMapView();
   if (!document.getElementById('modal-sync')?.hidden) renderSyncModal();
 }
@@ -1663,6 +1804,15 @@ function bindEvents() {
       switchTab('budget');
       requestAnimationFrame(() => {
         document.getElementById(`stay-group-${gid}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      return;
+    }
+
+    const jumpCatalogBtn = e.target.closest('[data-jump-catalog]');
+    if (jumpCatalogBtn) {
+      switchTab('guide');
+      requestAnimationFrame(() => {
+        document.getElementById('fuyuan-maps-catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
       return;
     }

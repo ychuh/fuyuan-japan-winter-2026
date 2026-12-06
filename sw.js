@@ -1,6 +1,7 @@
-const STATIC_CACHE = 'fuyuan-trip-v2';
-const DATA_CACHE = 'fuyuan-data-v2';
-const RUNTIME_CACHE = 'fuyuan-runtime-v2';
+const STATIC_CACHE = 'fuyuan-trip-v3';
+const DATA_CACHE = 'fuyuan-data-v3';
+const RUNTIME_CACHE = 'fuyuan-runtime-v3';
+const TILE_CACHE = 'fuyuan-tiles-v1';
 
 const APP_SHELL = [
   './',
@@ -100,7 +101,7 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  const validCaches = new Set([STATIC_CACHE, DATA_CACHE, RUNTIME_CACHE]);
+  const validCaches = new Set([STATIC_CACHE, DATA_CACHE, RUNTIME_CACHE, TILE_CACHE]);
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
@@ -175,7 +176,27 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 4. Cross-origin CDN assets (Leaflet / fonts): Stale-while-revalidate
+  // 4. OpenStreetMap map tiles: Cache-first so viewed areas use 0 mobile data and work offline
+  if (url.hostname.endsWith('tile.openstreetmap.org')) {
+    event.respondWith(
+      caches.open(TILE_CACHE).then(async (cache) => {
+        const cached = await cache.match(request);
+        if (cached) return cached;
+        try {
+          const res = await fetch(request);
+          if (res.ok || res.type === 'opaque') {
+            cache.put(request, res.clone());
+          }
+          return res;
+        } catch {
+          return cached || Response.error();
+        }
+      })
+    );
+    return;
+  }
+
+  // 5. Cross-origin CDN assets (Leaflet / fonts): Stale-while-revalidate
   if (
     url.hostname.includes('unpkg.com') ||
     url.hostname.includes('fonts.googleapis.com') ||

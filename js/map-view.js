@@ -141,6 +141,13 @@ export function initMapView(containerEl, { onSelectPlace, onSelectDay } = {}) {
     filterCategory: 'all', // 'all' | 'sight' | 'food' | 'stay'
     showGmapsOnly: false,
     showRoute: true,
+    dataSaver: (() => {
+      try {
+        return localStorage.getItem('jwt2026_map_datasaver') === '1';
+      } catch {
+        return false;
+      }
+    })(),
     selectedPlaceId: null,
     userLocation: null,
     hasFittedOnce: false,
@@ -153,6 +160,7 @@ export function initMapView(containerEl, { onSelectPlace, onSelectDay } = {}) {
   shell.className = 'map-shell';
   shell.innerHTML = `
     <div class="map-canvas" data-map-canvas></div>
+    <div class="map-svg-fallback" data-svg-fallback hidden></div>
 
     <div class="map-top-bar" role="toolbar" aria-label="地圖篩選控制">
       <div class="map-filter-scroll" data-filter-bar>
@@ -172,6 +180,9 @@ export function initMapView(containerEl, { onSelectPlace, onSelectDay } = {}) {
       </div>
       <button type="button" class="map-chip map-chip--route is-active" data-toggle-route aria-pressed="true" title="顯示或隱藏路線">
         ${ICONS.route}<span>路線</span>
+      </button>
+      <button type="button" class="map-chip map-chip--datasaver" data-toggle-datasaver aria-pressed="false" title="切換省流量離線向量總覽（0 圖磚流量）">
+        <span>省流量</span>
       </button>
     </div>
 
@@ -206,8 +217,10 @@ export function initMapView(containerEl, { onSelectPlace, onSelectDay } = {}) {
   host.appendChild(shell);
 
   const canvasEl = shell.querySelector('[data-map-canvas]');
+  const svgFallbackWrap = shell.querySelector('[data-svg-fallback]');
   const filterBarEl = shell.querySelector('[data-filter-bar]');
   const routeBtnEl = shell.querySelector('[data-toggle-route]');
+  const dataSaverBtnEl = shell.querySelector('[data-toggle-datasaver]');
   const offlineBadgeEl = shell.querySelector('[data-offline-badge]');
   const toastEl = shell.querySelector('[data-toast]');
   const statusPillEl = shell.querySelector('[data-status-pill]');
@@ -219,8 +232,8 @@ export function initMapView(containerEl, { onSelectPlace, onSelectDay } = {}) {
   const sheetCloseEl = shell.querySelector('[data-sheet-close]');
   const sheetBodyEl = shell.querySelector('[data-sheet-body]');
 
-  // Map engine state (Leaflet OR SVG fallback)
-  const useLeaflet =
+  // Map engine state (Leaflet OR SVG data-saver/offline fallback)
+  const leafletAvailable =
     typeof window !== 'undefined' &&
     window.L &&
     typeof window.L.map === 'function';
@@ -230,11 +243,14 @@ export function initMapView(containerEl, { onSelectPlace, onSelectDay } = {}) {
   let routeLayer = null;
   let userLocLayer = null;
   const markerById = new Map();
-
-  let svgFallbackWrap = null;
   let toastTimer = null;
 
-  if (useLeaflet) {
+  function isUsingLeaflet() {
+    return leafletAvailable && !state.dataSaver;
+  }
+
+  function ensureLeafletInit() {
+    if (!leafletAvailable || leafletMap) return;
     const L = window.L;
     leafletMap = L.map(canvasEl, {
       center: [38.6, 139.8],
@@ -258,12 +274,28 @@ export function initMapView(containerEl, { onSelectPlace, onSelectDay } = {}) {
         closeSheet(true);
       }
     });
-  } else {
-    offlineBadgeEl.hidden = false;
-    svgFallbackWrap = document.createElement('div');
-    svgFallbackWrap.className = 'map-svg-fallback';
-    canvasEl.appendChild(svgFallbackWrap);
   }
+
+  function syncEngineVisibility() {
+    const activeLeaflet = isUsingLeaflet();
+    if (activeLeaflet) {
+      ensureLeafletInit();
+      canvasEl.hidden = false;
+      svgFallbackWrap.hidden = true;
+      offlineBadgeEl.hidden = true;
+    } else {
+      canvasEl.hidden = true;
+      svgFallbackWrap.hidden = false;
+      offlineBadgeEl.hidden = false;
+      offlineBadgeEl.textContent = state.dataSaver ? '省流量離線總覽（0 圖磚）' : '離線向量地圖';
+    }
+    if (dataSaverBtnEl) {
+      dataSaverBtnEl.classList.toggle('is-active', Boolean(state.dataSaver));
+      dataSaverBtnEl.setAttribute('aria-pressed', String(Boolean(state.dataSaver)));
+    }
+  }
+
+  syncEngineVisibility();
 
   /* ------------------------------------------------------------------------
      Helpers: Toast, Filtering, Route Ordering
@@ -832,7 +864,7 @@ export function initMapView(containerEl, { onSelectPlace, onSelectDay } = {}) {
   }
 
   function updateSelectedPinVisuals() {
-    if (useLeaflet) {
+    if (isUsingLeaflet()) {
       for (const [id, entry] of markerById.entries()) {
         const isSelected = id === state.selectedPlaceId;
         const isNew = Boolean(entry.place.gmaps?.isNewFromList);
@@ -859,7 +891,7 @@ export function initMapView(containerEl, { onSelectPlace, onSelectDay } = {}) {
     updateSelectedPinVisuals();
     renderSheet(place);
 
-    if (pan && useLeaflet) {
+    if (pan && isUsingLeaflet()) {
       panLeafletToPlace(place);
     }
 
@@ -869,10 +901,11 @@ export function initMapView(containerEl, { onSelectPlace, onSelectDay } = {}) {
   }
 
   function renderAll({ fitBounds = false } = {}) {
+    syncEngineVisibility();
     const visiblePlaces = getVisiblePlaces();
     syncControlsUI(visiblePlaces.length);
 
-    if (useLeaflet) {
+    if (isUsingLeaflet()) {
       renderLeaflet(visiblePlaces, fitBounds);
     } else {
       renderSvgFallback(visiblePlaces);
@@ -914,6 +947,31 @@ export function initMapView(containerEl, { onSelectPlace, onSelectDay } = {}) {
     renderAll({ fitBounds: false });
   });
 
+  // Data-saver / offline vector overview toggle
+  if (dataSaverBtnEl) {
+    dataSaverBtnEl.addEventListener('click', () => {
+      state.dataSaver = !state.dataSaver;
+      try {
+        localStorage.setItem('jwt2026_map_datasaver', state.dataSaver ? '1' : '0');
+      } catch {
+        // ignore storage errors
+      }
+      renderAll({ fitBounds: true });
+      if (isUsingLeaflet() && leafletMap) {
+        requestAnimationFrame(() => {
+          leafletMap.invalidateSize({ animate: false });
+          fitLeafletBounds(getVisiblePlaces());
+        });
+      }
+      showToast(
+        state.dataSaver
+          ? '已切換省流量離線總覽（不載入線上圖磚）'
+          : '已切換街道互動地圖（滑過區域自動離線快取）',
+        2200
+      );
+    });
+  }
+
   // Status pill "顯示全部" quick reset
   statusPillEl.addEventListener('click', (e) => {
     if (!e.target.closest('[data-show-all]')) return;
@@ -926,7 +984,7 @@ export function initMapView(containerEl, { onSelectPlace, onSelectDay } = {}) {
   // Reset bounds button
   resetBtnEl.addEventListener('click', () => {
     const visible = getVisiblePlaces();
-    if (useLeaflet) {
+    if (isUsingLeaflet()) {
       fitLeafletBounds(visible);
     } else {
       renderSvgFallback(visible);
@@ -947,7 +1005,7 @@ export function initMapView(containerEl, { onSelectPlace, onSelectDay } = {}) {
         const { latitude, longitude } = pos.coords;
         state.userLocation = { lat: latitude, lng: longitude };
 
-        if (useLeaflet && leafletMap) {
+        if (isUsingLeaflet() && leafletMap) {
           const L = window.L;
           userLocLayer.clearLayers();
           const userIcon = L.divIcon({
@@ -1097,7 +1155,7 @@ export function initMapView(containerEl, { onSelectPlace, onSelectDay } = {}) {
     },
 
     invalidateSize() {
-      if (!useLeaflet || !leafletMap) return;
+      if (!isUsingLeaflet() || !leafletMap) return;
       leafletMap.invalidateSize({ animate: false });
 
       const refitIfNeeded = () => {
