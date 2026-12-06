@@ -5,12 +5,145 @@
     "title": "12/7–23 日本旅行｜名古屋・富士山・北海道",
     "description": "名古屋取車，經白川鄉、高山、富士市，在河口湖還車，再往仙台、青森和北海道。大銀杏與富士川下行星巴克為備選。",
     "author": "B H",
-    "count": 44,
+    "count": 51,
     "createdAt": "2026-12-04T17:37:44Z",
-    "updatedAt": "2026-12-06T05:18:23Z",
+    "updatedAt": "2026-12-06T05:37:43Z",
     "url": "https://www.google.com/maps/placelists/list/ZUUgQ5KNEnp5emVGWnfCRw"
   },
   "items": [
+    {
+      "name": "西湖 療癒之里 根場",
+      "note": "📍 景點 · 🗻 富士山｜12/10 備選｜西湖畔 20 棟茅草屋聚落同框富士山，人少好逛可手作體驗（IG 推薦）。",
+      "address": "",
+      "lat": 35.5050023,
+      "lng": 138.6614772,
+      "cid": "16397440285013634023",
+      "ftid": "0x601be1142cbd0f3f:0xe38f690fd5eaebe7",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=16397440285013634023",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=35.5050023,138.6614772",
+      "createdAt": "2026-12-06T05:37:38Z",
+      "updatedAt": "2026-12-06T05:37:43Z",
+      "parsedDates": [
+        "12/10"
+      ],
+      "parsedCategory": "sight",
+      "isBackup": true
+    },
+    {
+      "name": "朝霧高原 道之站",
+      "note": "📍 景點 · 🍴 伴手禮｜12/9 備選｜國道 139 號沿線休息站，採買朝霧高原在地伴手禮（IG 推薦）。",
+      "address": "",
+      "lat": 35.4136243,
+      "lng": 138.5914675,
+      "cid": "16947407297208273599",
+      "ftid": "0x601bdd71acd490a7:0xeb31492545f64abf",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=16947407297208273599",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=35.413624299999995,138.5914675",
+      "createdAt": "2026-12-06T05:37:19Z",
+      "updatedAt": "2026-12-06T05:37:23Z",
+      "parsedDates": [
+        "12/9"
+      ],
+      "parsedCategory": "food",
+      "isBackup": true
+    },
+    {
+      "name": "ちどり屋",
+      "note": "☕ 甜點｜12/9 備選｜白絲瀑布商店街百年老店，必吃馬飼野牧場現擠牛奶霜淇淋（IG 推薦）。",
+      "address": "",
+      "lat": 35.3134222,
+      "lng": 138.5884941,
+      "cid": "14601288468187002577",
+      "ftid": "0x601bdae2cc6c814b:0xcaa23280394b36d1",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=14601288468187002577",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=35.3134222,138.5884941",
+      "createdAt": "2026-12-06T05:37:00Z",
+      "updatedAt": "2026-12-06T05:37:04Z",
+      "parsedDates": [
+        "12/9"
+      ],
+      "parsedCategory": "food",
+      "isBackup": true
+    },
+    {
+      "name": "Shiraito Falls",
+      "note": "📍 景點 · 🗻 富士山｜12/9 備選｜日本瀑布百選與世界遺產，百道細流如白絲簾幕（IG 推薦）。",
+      "address": "",
+      "lat": 35.3128675,
+      "lng": 138.587441,
+      "cid": "660404680206738851",
+      "ftid": "0x601bdaee0081ae4d:0x92a3a8ec3ba65a3",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=660404680206738851",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=35.312867499999996,138.58744099999998",
+      "createdAt": "2026-12-06T05:36:15Z",
+      "updatedAt": "2026-12-06T05:36:19Z",
+      "parsedDates": [
+        "12/9"
+      ],
+      "parsedCategory": "sight",
+      "isBackup": true
+    },
+    {
+      "name": "靜岡縣富士山世界遺產中心",
+      "note": "📍 景點 · 🗻 富士山｜12/9 備選｜倒富士山建築與頂樓展望台；1 樓免費、2 樓以上須購票（IG 推薦）。",
+      "address": "",
+      "lat": 35.22378,
+      "lng": 138.608858,
+      "cid": "6860909163498435800",
+      "ftid": "0x601bd10153117783:0x5f36d888968bf4d8",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=6860909163498435800",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=35.22378,138.608858",
+      "createdAt": "2026-12-06T05:35:42Z",
+      "updatedAt": "2026-12-06T05:35:46Z",
+      "parsedDates": [
+        "12/9"
+      ],
+      "parsedCategory": "sight",
+      "isBackup": true
+    },
+    {
+      "name": "Omiya Yokocho",
+      "note": "🍴 美食｜12/9 備選｜淺間大社門前美食街，必吃 FUJIBOKU 富士宮炒麵加沙丁魚粉（IG 推薦）。",
+      "address": "",
+      "lat": 35.2248363,
+      "lng": 138.6101105,
+      "cid": "8250961065009804901",
+      "ftid": "0x601bd10aae4b2c59:0x72814d5f877cf665",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=8250961065009804901",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=35.2248363,138.6101105",
+      "createdAt": "2026-12-06T05:35:22Z",
+      "updatedAt": "2026-12-06T05:35:26Z",
+      "parsedDates": [
+        "12/9"
+      ],
+      "parsedCategory": "food",
+      "isBackup": true
+    },
+    {
+      "name": "駿河國一之宮 富士山本宮淺間大社",
+      "note": "📍 景點 · 🗻 富士山｜12/9 備選｜全國淺間神社總本宮，內有清澈雪水湧玉池與大鳥居（IG 推薦）。",
+      "address": "",
+      "lat": 35.2274871,
+      "lng": 138.6100257,
+      "cid": "15566775290038374071",
+      "ftid": "0x601bd4e7917cf813:0xd8084ba66510ceb7",
+      "mid": null,
+      "url": "https://www.google.com/maps?cid=15566775290038374071",
+      "dirUrl": "https://www.google.com/maps/dir/?api=1&destination=35.2274871,138.6100257",
+      "createdAt": "2026-12-06T05:34:46Z",
+      "updatedAt": "2026-12-06T05:35:06Z",
+      "parsedDates": [
+        "12/9"
+      ],
+      "parsedCategory": "sight",
+      "isBackup": true
+    },
     {
       "name": "Shichirigahama Beach",
       "note": "🗻 富士山 · 📍 景點｜備選｜鎌倉海岸遠眺富士山與海景，距本次河口湖路線較遠（IG 推薦）。",
