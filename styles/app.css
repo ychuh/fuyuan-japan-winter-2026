@@ -2368,3 +2368,57 @@ h1, h2, h3, h4, p {
   line-height: 1.55;
   color: rgba(250, 248, 244, 0.88);
 }
+
+/* Compact, thumb-friendly navigation while on the road. */
+.day-pager {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 8px;
+  padding-block: 5px 0;
+}
+.day-pager [hidden] { display: none; }
+.day-step,
+.day-today {
+  min-height: 44px;
+  padding: 4px 9px;
+  color: var(--brand-dark);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.day-step:disabled,
+.day-today:disabled { opacity: .52; }
+.day-position {
+  color: var(--brand-dark);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.day-today {
+  grid-column: 1 / -1;
+  justify-self: center;
+  border-color: transparent;
+  padding-block: 0;
+}
+.day-today:disabled { display: none; }
+.daily-place-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0 12px;
+}
+.daily-place-filters .chip { min-height: 44px; }
+.daily-filter-count { margin-inline-start: 3px; font-variant-numeric: tabular-nums; }
+.day-step:focus-visible,
+.day-today:focus-visible,
+.daily-place-filters .chip:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+@media (min-width: 600px) {
+  .day-pager { grid-template-columns: auto max-content auto auto; justify-content: center; }
+  .day-today { grid-column: auto; justify-self: auto; }
+}

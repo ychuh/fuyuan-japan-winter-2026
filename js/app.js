@@ -397,6 +397,27 @@ function getDayDate(day) {
   return day.date || `12/${day.day}`;
 }
 
+// Resolve a day using Japan's local date, not the device's timezone.
+function getJapanTripDay(now = new Date()) {
+  const date = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Tokyo', year: 'numeric', month: 'numeric', day: 'numeric',
+  }).formatToParts(now).map(({ type, value }) => [type, value]));
+  const startYear = Number(TRIP_META.dateRange?.match(/^\d{4}/)?.[0]);
+  if (!startYear) return '';
+  let year = startYear;
+  let previousMonth = 0;
+  for (const day of DAYS) {
+    const key = getDayDate(day);
+    const [month, dayOfMonth] = key.split('/').map(Number);
+    if (month < previousMonth) year += 1;
+    if (year === Number(date.year) && month === Number(date.month) && dayOfMonth === Number(date.day)) {
+      return key;
+    }
+    previousMonth = month;
+  }
+  return '';
+}
+
 function getDaySegment(day) {
   return day.segment || day.area || 'central';
 }
@@ -439,6 +460,7 @@ const state = {
   activeSegment: 'all',
   activeDayDate: getDayDate(DAYS[0]) || '12/7',
   mapDayDate: 'all',
+  dailyCategory: 'all',
   bieiVariant: (() => {
     try {
       return localStorage.getItem(STORAGE_KEYS.biei) === 'extended' ? 'extended' : 'basic';
@@ -610,6 +632,7 @@ function switchTab(tabName) {
 function selectDay(dayDate, { scrollScrubber = true } = {}) {
   const exists = DAYS.some((d) => getDayDate(d) === dayDate);
   if (!exists) return;
+  if (state.activeDayDate !== dayDate) state.dailyCategory = 'all';
   state.activeDayDate = dayDate;
 
   // Ensure segment filter doesn't hide the chosen day
@@ -743,9 +766,31 @@ function renderOptionToggles() {
   if (snowToggle) snowToggle.checked = state.snowFallback;
 }
 
+function renderDayPager() {
+  const idx = DAYS.findIndex((d) => getDayDate(d) === state.activeDayDate);
+  const day = DAYS[idx];
+  if (!day) return;
+  for (const [id, neighbor] of [['day-prev', DAYS[idx - 1]], ['day-next', DAYS[idx + 1]]]) {
+    const button = document.getElementById(id);
+    button.disabled = !neighbor;
+    button.dataset.stepDate = getDayDate(neighbor);
+    button.setAttribute('aria-label', id === 'day-prev'
+      ? `前一天${neighbor ? ' ' + getDayDate(neighbor) : ''}`
+      : `後一天${neighbor ? ' ' + getDayDate(neighbor) : ''}`);
+  }
+  const today = getJapanTripDay();
+  document.getElementById('day-position').textContent =
+    `${getDayDate(day)} · 第 ${idx + 1}／${DAYS.length} 天${today === state.activeDayDate ? ' · 今天' : ''}`;
+  const jump = document.getElementById('day-today');
+  jump.hidden = !today;
+  jump.disabled = today === state.activeDayDate;
+  jump.dataset.stepDate = today;
+}
+
 function renderDayScrubber(scrollToActive = false) {
   const container = document.getElementById('day-scrubber');
   if (!container) return;
+  renderDayPager();
 
   const filtered = DAYS.filter(
     (d) => state.activeSegment === 'all' || getDaySegment(d) === state.activeSegment
@@ -758,7 +803,7 @@ function renderDayScrubber(scrollToActive = false) {
       const isActive = dateStr === state.activeDayDate;
       const shortCity = (d.shortTitle || d.title || '').split(/[・→＋\s]/)[0].slice(0, 5);
       return `
-        <button type="button" class="day-chip ${isActive ? 'is-active' : ''}" data-day-date="${esc(dateStr)}" role="tab" aria-selected="${isActive}">
+        <button type="button" class="day-chip ${isActive ? 'is-active' : ''}" data-day-date="${esc(dateStr)}" aria-pressed="${isActive}">
           <span class="day-chip-date">${esc(dateStr)}</span>
           <span class="day-chip-wk">週${esc(d.weekday || '')}</span>
           <span class="day-chip-city">${esc(shortCity)}</span>
@@ -769,7 +814,10 @@ function renderDayScrubber(scrollToActive = false) {
 
   if (scrollToActive) {
     const activeBtn = container.querySelector('.day-chip.is-active');
-    activeBtn?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    if (activeBtn) {
+      const offset = activeBtn.getBoundingClientRect().left - container.getBoundingClientRect().left;
+      container.scrollTo({ left: container.scrollLeft + offset - (container.clientWidth - activeBtn.offsetWidth) / 2 });
+    }
   }
 }
 
@@ -877,6 +925,12 @@ function renderActiveDay() {
   }
 
   const dayPlaces = getPlacesForDay(dateStr);
+  const categoryOptions = [['all', '全部', dayPlaces.length], ...Object.entries(CATEGORY_LABELS)
+    .map(([key, label]) => [key, label, dayPlaces.filter((p) => p.category === key).length])
+    .filter(([, , count]) => count)];
+  if (!categoryOptions.some(([key]) => key === state.dailyCategory)) state.dailyCategory = 'all';
+  const visiblePlaces = state.dailyCategory === 'all'
+    ? dayPlaces : dayPlaces.filter((place) => place.category === state.dailyCategory);
   const transit = day.transit || {};
   let transportText = transit.defaultText || '依當日路線移動';
   if (state.snowFallback && transit.snowFallbackText) {
@@ -930,7 +984,7 @@ function renderActiveDay() {
         <div class="day-head-actions">
           ${officialLinkHtml}
           ${gmapsRouteHtml}
-          <button type="button" class="btn btn-outline btn-sm" data-open-day-map="${esc(dateStr)}">在地圖看今日</button>
+          <button type="button" class="btn btn-outline btn-sm" data-open-day-map="${esc(dateStr)}">在地圖看這天</button>
           <button type="button" class="btn btn-ghost btn-sm" data-share-day="${esc(dateStr)}">分享這天</button>
         </div>
       </div>
@@ -989,12 +1043,15 @@ function renderActiveDay() {
       <div class="timeline-section">
         <div class="timeline-head">
           <h3>當日地點與即時同步備註</h3>
-          <span class="timeline-count">共 ${dayPlaces.length} 處</span>
+          <span class="timeline-count" role="status">${visiblePlaces.length}／${dayPlaces.length} 處</span>
         </div>
+        ${categoryOptions.length > 2 ? `<div class="daily-place-filters" role="group" aria-label="這一天的地點分類">
+          ${categoryOptions.map(([key, label, count]) => `<button type="button" class="chip ${state.dailyCategory === key ? 'is-active' : ''}" data-daily-category="${key}" aria-pressed="${state.dailyCategory === key}">${label} <span class="daily-filter-count">${count}</span></button>`).join('')}
+        </div>` : ''}
         ${
-          dayPlaces.length
-            ? `<div class="place-timeline">${dayPlaces.map((p) => renderPlaceCard(p)).join('')}</div>`
-            : `<div class="empty-state">本日暫無標記地點，可點擊上方「在地圖看今日」或查看下方 Google Maps 清單。</div>`
+          visiblePlaces.length
+            ? `<div class="place-timeline">${visiblePlaces.map((p) => renderPlaceCard(p)).join('')}</div>`
+            : `<div class="empty-state">本日暫無標記地點，可查看下方 Google Maps 清單。</div>`
         }
       </div>
     </article>
@@ -1732,17 +1789,31 @@ function bindEvents() {
       const firstInSeg = DAYS.find(
         (d) => state.activeSegment === 'all' || getDaySegment(d) === state.activeSegment
       );
-      if (firstInSeg) {
-        state.activeDayDate = getDayDate(firstInSeg);
-      }
-      renderDayScrubber(true);
-      renderActiveDay();
+      const current = DAYS.find((d) => getDayDate(d) === state.activeDayDate);
+      const staysVisible = state.activeSegment === 'all' || getDaySegment(current) === state.activeSegment;
+      if (firstInSeg) selectDay(staysVisible ? state.activeDayDate : getDayDate(firstInSeg));
+      return;
+    }
+
+    const pager = e.target.closest('#day-pager [data-step-date]');
+    if (pager && !pager.disabled && pager.dataset.stepDate) {
+      selectDay(pager.dataset.stepDate);
+      if (pager.disabled) document.querySelector('#day-scrubber .day-chip.is-active')?.focus({ preventScroll: true });
       return;
     }
 
     const dayChip = e.target.closest('#day-scrubber [data-day-date]');
     if (dayChip) {
-      selectDay(dayChip.dataset.dayDate, { scrollScrubber: true });
+      selectDay(dayChip.dataset.dayDate);
+      document.querySelector('#day-scrubber .day-chip.is-active')?.focus({ preventScroll: true });
+      return;
+    }
+
+    const dailyFilter = e.target.closest('[data-daily-category]');
+    if (dailyFilter) {
+      state.dailyCategory = dailyFilter.dataset.dailyCategory;
+      renderActiveDay();
+      document.querySelector('.daily-place-filters .is-active')?.focus({ preventScroll: true });
       return;
     }
 
@@ -2000,6 +2071,8 @@ function init() {
     const dayParam = params.get('day');
     if (dayParam && DAYS.some((d) => getDayDate(d) === dayParam)) {
       state.activeDayDate = dayParam;
+    } else {
+      state.activeDayDate = getJapanTripDay() || state.activeDayDate;
     }
     const tabParam = params.get('tab');
     if (tabParam && ['itinerary', 'map', 'budget', 'guide'].includes(tabParam)) {
@@ -2014,7 +2087,7 @@ function init() {
   renderBanner();
   renderSegmentChips();
   renderOptionToggles();
-  renderDayScrubber(false);
+  renderDayScrubber(true);
   renderActiveDay();
   renderGmapsLiveSection();
   renderMapDayBar();

@@ -139,11 +139,17 @@
 
           <!-- Horizontal 17-Day Scrubber -->
           <div class="scrubber-wrap">
-            <div class="day-scrubber" id="day-scrubber" role="tablist" aria-label="日期快速切換"></div>
+            <div class="day-pager" id="day-pager" role="group" aria-label="逐日導覽">
+              <button class="day-step" id="day-prev" type="button">‹ <span>前一天</span></button>
+              <span id="day-position" class="day-position" aria-live="polite">選擇日期</span>
+              <button class="day-step" id="day-next" type="button"><span>後一天</span> ›</button>
+              <button class="day-today" id="day-today" type="button" hidden>回到今天</button>
+            </div>
+            <div class="day-scrubber" id="day-scrubber" role="group" aria-label="日期快速切換"></div>
           </div>
 
           <!-- Active Day Detail Content -->
-          <div class="active-day-view" id="active-day-view" aria-live="polite"></div>
+          <div class="active-day-view" id="active-day-view"></div>
 
           <!-- Dedicated Google Maps Live Additions & Notes Section -->
           <section class="gmaps-live-section" id="gmaps-live-section" aria-label="Google Maps 清單新加入與即時備註">

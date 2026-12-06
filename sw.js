@@ -1,4 +1,4 @@
-const STATIC_CACHE = 'fuyuan-trip-v3';
+const STATIC_CACHE = 'fuyuan-trip-v4';
 const DATA_CACHE = 'fuyuan-data-v3';
 const RUNTIME_CACHE = 'fuyuan-runtime-v3';
 const TILE_CACHE = 'fuyuan-tiles-v1';
